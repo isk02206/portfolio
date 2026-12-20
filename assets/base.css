@@ -109,3 +109,11 @@ dialog dl div{padding:12px 0;border-top:1px solid var(--line)}
 .demo-duration{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:7px;background:#101824ed;color:white;border-radius:20px;padding:6px 12px;font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}
 .demo-duration span{font-size:10px;color:var(--lime)}
 .rows .demo-duration{display:none}
+.coach-pick{grid-column:1/-1}
+body:not(.rows) .coach-pick .cover{aspect-ratio:1.85}
+body:not(.rows) .coach-pick .cover .id{top:auto;bottom:12px;left:12px}
+@media(min-width:751px){
+ body:not(.rows) .coach-pick .project{display:grid;grid-template-columns:1fr 1fr;gap:clamp(23px,2.5vw,38px);align-items:center}
+ body:not(.rows) .coach-pick .cardtop{margin:0 0 10px}
+ body:not(.rows) .coach-pick .desc{max-width:30em}
+}
