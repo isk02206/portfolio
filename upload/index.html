@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafaf8">
+<title>영상 분석 대기열 | 손지훈</title>
+<meta name="description" content="여러 사용자가 영상을 올릴 때 분석 작업 수에 따라 처리 시간과 메모리 사용량이 어떻게 바뀌는지 측정했습니다.">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="preload" as="font" type="font/woff2" href="../assets/PretendardVariable.woff2" crossorigin>
+<link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/cases.css">
+</head>
+<body id="top">
+<div class="wrap">
+<header class="top case-nav">
+<a class="brand" aria-label="손지훈 포트폴리오 홈" href="../index.html"><img src="../assets/icon.svg" alt="">손지훈<small>AI ENGINEER</small></a>
+<a class="back" href="../index.html#personal"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>개인 프로젝트</a></header>
+<main class="case">
+<section class="lede">
+<div class="meta"><span>개인 프로젝트</span><span>병렬 처리</span></div>
+<h1>영상 분석 대기열</h1><p>휴대폰에서 여러 사람이 영상을 올리면 한 대의 소형 PC가 분석을 맡습니다. 동시에 처리하는 작업 수를 바꾸면서 전체 대기 시간과 메모리 사용량을 비교했습니다.</p>
+<div class="stack"><span>Python</span><span>OpenCV</span><span>AWS Lightsail</span></div>
+</section>
+<section class="feature" aria-label="동시에 몇 편을 처리할까?">
+<h2>동시에 몇 편을 처리할까?</h2><p class="caption">같은 약 30초짜리 경기 영상을 네 번 복제해 측정한 결과입니다. 지표를 바꿔 처리 시간과 메모리 사이의 관계를 살펴보세요.</p>
+<div id="experiment"><div class="panel"><div class="row"><span class="label" id="chartlabel">네 편 전체 완료 시간</span><div class="controls"><button data-metric="time" aria-pressed="true">처리 시간</button><button data-metric="memory" aria-pressed="false">메모리</button></div></div>
+<div id="chart" aria-labelledby="chartlabel"></div><p class="metric-info" aria-live="polite"></p><p class="explain">왼쪽 숫자는 동시에 처리하는 영상 수입니다. 메모리는 프로세스가 함께 쓰는 영역을 나눠 계산한 최대 PSS 합계입니다.</p></div></div>
+<noscript>이 예시는 자바스크립트를 켜면 직접 조작할 수 있습니다.</noscript>
+</section>
+<section class="chapter"><h2><small>01</small>업로드와 분석 분리</h2><div>
+<h3>큰 파일이 들어와도 다음 요청을 받도록</h3>
+<p>클라우드 서버는 요청을 중계하고 실제 파일 저장과 영상 분석은 소형 PC에서 처리했습니다. 사용자가 영상을 다 보내면 먼저 원본 저장을 알립니다. 분석 자리가 생길 때마다 업로드가 완료된 순서로 대기 중인 작업을 가져갑니다.</p>
+<h3>분석 결과를 다시 받는 방법</h3>
+<p>공이 이어서 관측되는 구간을 잡고 자세와 샷을 분석한 뒤 하이라이트 MP4를 만듭니다. 원본과 클립을 내려받을 주소는 작업별 결과 JSON으로 전달합니다. 분석에 실패해도 이미 저장한 원본으로 재시도할 수 있습니다.</p>
+</div></section>
+<section class="chapter"><h2><small>02</small>병렬 처리의 비용</h2><div>
+<dl class="figures"><div><dt>순차 처리 시 전체 시간</dt><dd>90.53초</dd></div><div><dt>4개 병렬 처리 시 전체 시간</dt><dd>62.96초</dd></div></dl>
+<p>동시에 네 편을 처리했을 때 네 작업이 모두 끝나는 시간은 줄었습니다. 반면 한 편의 분석 시간은 순차 처리에서 약 22초, 네 편 동시 처리에서 약 61초였습니다. 한 사람의 결과를 빨리 보여 주는 것과 대기열 전체를 빨리 비우는 것은 다른 최적화 문제였습니다.</p>
+<p>순차 실행에서는 OpenCV 스레드 4개를, 동시 실행에서는 프로세스당 1개를 사용했습니다. 단일 장비에서 설정을 바꿔 가며 측정한 값으로, 동시 작업 수만의 효과로 해석하기 어렵습니다. 세 설정 모두 영상당 하이라이트 2개와 포즈 기록 449행, 샷 4개를 생성했습니다.</p>
+</div></section>
+<section class="chapter"><h2><small>03</small>긴 영상에서의 한계</h2><div>
+<p>약 10분짜리 영상 네 편을 병렬 처리한 후속 테스트에서 하이라이트 48개가 만들어졌습니다. 업로드를 제외하고 첫 분석 시작부터 마지막 완료까지 20분 35초가 걸려 영상별 10분 내 처리 목표에는 미치지 못했습니다.</p>
+<p>큰 파일을 연달아 받을 때 저장 공간이 소진되지 않도록 수신 중인 파일과 분석 대기 작업의 예상 용량을 합산했습니다. 여유 공간이 부족하면 새 업로드를 제한하고 이미 진행 중인 작업을 보호합니다.</p>
+</div></section>
+<nav class="case-end" aria-label="프로젝트 이동"><a href="../index.html#personal"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>개인 프로젝트 목록</a><a href="../hud/index.html">경기 정보 오버레이 <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></nav>
+</main>
+<script defer src="../assets/labs.js"></script>
+<footer class="foot"><span>손지훈 &nbsp; / &nbsp; AI 개발 포트폴리오</span><a href="#top">맨 위로 <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</div>
+</body>
+</html>

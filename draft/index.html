@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafaf8">
+<title>홍보 문안 검수 | 손지훈</title>
+<meta name="description" content="AI가 다듬은 문장에서 메뉴별 가격이나 행사 조건이 달라지면 원고에 반영하기 전에 알려 줍니다.">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="preload" as="font" type="font/woff2" href="../assets/PretendardVariable.woff2" crossorigin>
+<link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/cases.css">
+</head>
+<body id="top">
+<div class="wrap">
+<header class="top case-nav">
+<a class="brand" aria-label="손지훈 포트폴리오 홈" href="../index.html"><img src="../assets/icon.svg" alt="">손지훈<small>AI ENGINEER</small></a>
+<a class="back" href="../index.html#personal"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>개인 프로젝트</a></header>
+<main class="case">
+<section class="lede">
+<div class="meta"><span>개인 프로젝트</span><span>생성형 AI</span></div>
+<h1>홍보 문안 검수</h1><p>가상 매장 정보로 홍보문 초안을 만드는 도구를 개발했습니다. Claude Code가 문장을 다듬은 뒤 가격, 증정 조건, 행사 종료일이 원문과 맞는지 검사하고 사람이 채택합니다.</p>
+<div class="stack"><span>Claude Code</span><span>TypeScript</span><span>React</span></div>
+</section>
+<section class="feature" aria-label="두 메뉴의 가격이 뒤바뀐다면">
+<h2>두 메뉴의 가격이 뒤바뀐다면</h2><p class="caption">예시 초안을 선택하세요. 실제 생성형 AI를 호출하지 않고 브라우저에서 원문과 다른 항목을 검사합니다.</p>
+<div id="experiment"><div class="panel split"><div class="paper"><img src="../assets/kitchen.jpg" alt="메뉴 예시용 피자"><h3>가상 매장 메뉴판</h3><dl><div><dt>피자</dt><dd>13,500원</dd></div><div><dt>티라미수</dt><dd>6,500원</dd></div><div><dt>행사 종료일</dt><dd>12월 25일</dd></div></dl></div>
+<div><div class="label">검토할 초안 선택</div><div class="controls" style="margin-top:16px"><button data-draft="0" aria-pressed="true">표기 변경</button><button data-draft="1" aria-pressed="false">가격 교환</button><button data-draft="2" aria-pressed="false">날짜 변경</button></div>
+<p id="copy" class="candidate"></p><p id="verdict" role="status" class="result"></p><p class="explain">문안이 자연스러워도 수치가 다르면 원고에 반영하지 않습니다.</p></div></div></div>
+<noscript>이 예시는 자바스크립트를 켜면 직접 조작할 수 있습니다.</noscript>
+</section>
+<section class="chapter"><h2><small>01</small>초안과 원고 분리</h2><div>
+<p>매장주가 선택한 홍보 정보만 한 번 전달하고, 반환된 문구는 바로 저장하지 않고 제안으로 표시했습니다. 사용자가 검토해 채택해야 원고를 교체합니다.</p>
+<p>제안을 기다리는 동안 매장이나 작업을 바꾸면 이전 응답을 받아들이지 않도록 했습니다. 같은 가게의 같은 채널이라도 최신 메뉴가 바뀌면 이전 가격이 들어간 글을 그대로 쓸 수 없기 때문입니다.</p>
+</div></section>
+<section class="chapter"><h2><small>02</small>사실 검증</h2><div>
+<h3>가격이 같은지, 어떤 메뉴의 가격인지</h3>
+<p>메뉴판과 문안에 같은 숫자가 들어 있어도 가격이 서로 바뀔 수 있습니다. 각 메뉴와 금액을 짝지어 비교하고 쉼표만 달라진 경우는 통과시켰습니다. 행사일도 숫자로 쓴 날짜와 한글로 풀어 쓴 날짜를 구별해서 비교했습니다.</p>
+<h3>검증에 사용한 자료</h3>
+<p>가상 매장의 홍보 문안을 Claude Code로 작성한 뒤 메뉴별 가격, 평일 두 접시 주문 조건, 증정 종료일을 원문과 대조했습니다. 별도 테스트에서는 가격과 날짜, 혜택 조건을 일부러 바꿔 검수 기능이 오류를 찾아내는지 확인했습니다.</p>
+<p>위 예시에서는 가격 표기만 바꾼 경우, 두 메뉴의 가격을 맞바꾼 경우, 종료일을 바꾼 경우의 검수 결과를 비교할 수 있습니다.</p>
+</div></section>
+<nav class="case-end" aria-label="프로젝트 이동"><a href="../index.html#personal"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>개인 프로젝트 목록</a><a href="../notices/index.html">입찰 공고 알림 <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></nav>
+<p class="credit">예시 사진 &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Pepperoni_pizza_%28LA%29_July_2023.jpg">Benoît Prieur, CC0</a></p></main>
+<script defer src="../assets/labs.js"></script>
+<footer class="foot"><span>손지훈 &nbsp; / &nbsp; AI 개발 포트폴리오</span><a href="#top">맨 위로 <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</div>
+</body>
+</html>

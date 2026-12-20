@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafaf8">
+<title>입찰 공고 알림 | 손지훈</title>
+<meta name="description" content="관심 조건에 맞는 공고를 찾고 정정과 취소 이력을 추적해 중복 알림을 막습니다.">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="preload" as="font" type="font/woff2" href="../assets/PretendardVariable.woff2" crossorigin>
+<link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/cases.css">
+</head>
+<body id="top">
+<div class="wrap">
+<header class="top case-nav">
+<a class="brand" aria-label="손지훈 포트폴리오 홈" href="../index.html"><img src="../assets/icon.svg" alt="">손지훈<small>AI ENGINEER</small></a>
+<a class="back" href="../index.html#personal"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>개인 프로젝트</a></header>
+<main class="case">
+<section class="lede">
+<div class="meta"><span>개인 프로젝트</span><span>데이터 처리</span></div>
+<h1>입찰 공고 알림</h1><p>나라장터 용역 공고를 조건별로 찾고 신규·정정·취소를 추적하는 알림 서비스를 만들었습니다. 공고가 도착한 순서와 실제 변경 순서가 달라도 최신 상태가 유지되어야 합니다.</p>
+<div class="stack"><span>TypeScript</span><span>SQLite</span><span>Playwright</span></div>
+</section>
+<section class="feature" aria-label="어제 공고가 늦게 도착한다면">
+<h2>어제 공고가 늦게 도착한다면</h2><p class="caption">버튼을 눌러 가상 공고를 순서대로 받아 보세요. 이 화면은 저장과 알림 판단을 재현하며 외부 메일은 보내지 않습니다.</p>
+<div id="experiment"><div class="panel split"><div><div class="label">가상 공고 &nbsp; 24-017</div><h3>공공시설 홍보 영상 제작</h3><p id="notice-desc"></p><p class="result" data-ok="true" id="notice-report" role="status"></p><div class="controls" style="margin-top:22px"><button class="primary" id="receive">정정본 받기</button><button id="again">처음부터</button></div></div><ol id="updates" class="updates"></ol></div></div>
+<noscript>이 예시는 자바스크립트를 켜면 직접 조작할 수 있습니다.</noscript>
+</section>
+<section class="chapter"><h2><small>01</small>공고 한 건의 이력</h2><div>
+<h3>정정 전 금액으로 알림을 보내지 않도록</h3>
+<p>공고번호와 차수를 기준으로 같은 공고의 버전을 묶었습니다. 숫자가 커진 차수는 새 이력으로 저장하고, 이미 반영한 공고가 다시 오면 알림 건수가 늘지 않게 했습니다. 취소 뒤에 과거 차수가 도착해도 이전 공고가 다시 열리지 않습니다.</p>
+<h3>빈 값과 조건 불일치 구분</h3>
+<p>공고에 지역이나 금액이 누락됐다면 사용자의 조건을 벗어났다고 단정하지 않습니다. 확인할 수 없는 값임을 표시하고 미확인 항목을 검색에 포함할지 선택하게 했습니다.</p>
+</div></section>
+<section class="chapter"><h2><small>02</small>검증 범위</h2><div>
+<dl class="figures"><div><dt>개발 계정으로 조회한 기능</dt><dd>6개</dd></div><div><dt>원문과 대조한 용역 공고</dt><dd>18건</dd></div></dl>
+<p>실제 공공데이터를 조회한 뒤 수집한 공고가 검색 화면에 어떻게 표시되는지 원문과 대조했습니다. 지연 도착, 페이지 중복, 정정·취소와 같은 경계 조건은 테스트 데이터로 재현했습니다.</p>
+<p>개발 중에는 가상 공고와 로컬 메일함으로 알림 발송을 테스트했습니다. 위 예시는 공고 처리 이력과 알림 건수를 보여 줍니다. 실제 수신함까지 전달되는 과정과 장기간 무인 운영은 별도 검증이 필요합니다.</p>
+</div></section>
+<nav class="case-end" aria-label="프로젝트 이동"><a href="../index.html#personal"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>개인 프로젝트 목록</a><a href="../framing/index.html">사진 구도 가이드 <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></nav>
+</main>
+<script defer src="../assets/labs.js"></script>
+<footer class="foot"><span>손지훈 &nbsp; / &nbsp; AI 개발 포트폴리오</span><a href="#top">맨 위로 <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg viewBox="0 0 800 448" xmlns="http://www.w3.org/2000/svg" width="800" height="448" font-family="Arial, sans-serif">
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" fill="none" stroke="#fff" opacity=".09"/></pattern>
+<linearGradient id="bg" x1="0" x2="1" y1="0" y2=".75"><stop stop-color="#e8e3ff"/><stop offset="1" stop-color="#b4aaec"/></linearGradient></defs>
+<rect width="800" height="448" fill="url(#bg)"/><rect width="800" height="448" fill="url(#grid)"/><g transform="translate(74 9) scale(.92)"><g fill="none" stroke="#493b8e" stroke-width="2" opacity=".19"><circle cx="360" cy="302" r="280"/><circle cx="360" cy="302" r="218"/><circle cx="360" cy="302" r="150"/><path d="M48 302H702M360 18V430"/></g>
+<path d="M259 248A115 115 0 0 1 414 200L360 302Z" fill="#674bdf" opacity=".2"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M125 181 360 302 590 202M125 181 360 302 561 145" stroke="#fafaff" stroke-width="16" opacity=".58"/>
+<path d="M125 181 360 302 519 69" stroke="#201855" stroke-width="27"/>
+<path d="M125 181 360 302 519 69" stroke="#7b61ea" stroke-width="4"/>
+<path d="M125 181 360 302 545 89" stroke="#fafaff" stroke-width="5" stroke-dasharray="8 9"/>
+<path d="M254 247A120 120 0 0 1 427 202" stroke="#6545df" stroke-width="5"/></g>
+<g fill="#f6f4ff" stroke="#201854" stroke-width="7"><circle cx="125" cy="181" r="18"/><circle cx="360" cy="302" r="26"/><circle cx="519" cy="69" r="18"/></g><circle cx="360" cy="302" r="12" fill="#7153d7"/>
+<text x="336" y="165" fill="#201854" font-size="53" font-weight="bold">θ</text>
+<g fill="#382785" font-weight="bold" letter-spacing="2" font-size="18"><text x="86" y="134">SHOULDER</text><text x="330" y="380">ELBOW</text><text x="561" y="77">WRIST</text></g></g></svg>
