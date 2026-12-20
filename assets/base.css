@@ -109,11 +109,32 @@ dialog dl div{padding:12px 0;border-top:1px solid var(--line)}
 .demo-duration{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:7px;background:#101824ed;color:white;border-radius:20px;padding:6px 12px;font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}
 .demo-duration span{font-size:10px;color:var(--lime)}
 .rows .demo-duration{display:none}
-.coach-pick{grid-column:1/-1}
-body:not(.rows) .coach-pick .cover{aspect-ratio:1.85}
 body:not(.rows) .coach-pick .cover .id{top:auto;bottom:12px;left:12px}
-@media(min-width:751px){
- body:not(.rows) .coach-pick .project{display:grid;grid-template-columns:1fr 1fr;gap:clamp(23px,2.5vw,38px);align-items:center}
- body:not(.rows) .coach-pick .cardtop{margin:0 0 10px}
- body:not(.rows) .coach-pick .desc{max-width:30em}
+.coach-pick .cover img{object-position:50% 14%}
+.hero-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;margin-top:30px}
+.hero-links .linkout{margin:0}
+.ax-more{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:white;font-size:15px;font-weight:640}
+.ax-more:hover,.ax-more span{color:var(--lime)}
+.ax-more span{font-size:18px}
+#personal .ax-pick .demo-duration{left:12px;right:auto}
+.ax-pick .demo-duration span{font-size:14px;line-height:1}
+@media(min-width:1041px){
+ body:not(.rows) #personal .projects{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #personal .projects>li{grid-column:span 2}
+ #personal .projects>.ax-pick{grid-column:span 3}
+ #personal .ax-pick .cover{aspect-ratio:2.04}
 }
+@media(max-width:750px){
+ .hero-links{margin-top:21px;gap:6px 14px}
+ .hero-links .linkout,.ax-more{font-size:14px}
+ .hero-links .linkout{padding-inline:14px;gap:8px}
+ .ax-more{gap:5px}
+}
+@media(max-width:595px){.topnav .ax-nav .long{display:none}}
+@media(max-width:385px){
+ .hero-links{column-gap:10px}
+ .hero-links .linkout,.ax-more{font-size:13px}
+ .hero-links .linkout{padding-inline:11px}
+ .ax-more span{font-size:15px}
+}
+@media(max-width:349px){.topnav{gap:7px}.topnav button{padding:5px 6px}.brand{gap:5px}}
