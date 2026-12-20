@@ -102,12 +102,10 @@ dialog dl div{padding:12px 0;border-top:1px solid var(--line)}
 .thumb-1 img{object-position:50% 24%}
 .thumb-3 img{object-position:center 73%}
 .thumb-2 img{object-position:34% center}
-.thumb-framing img{object-position:center 6%}
-.thumb-draft img{object-position:center 64%}
-.thumb-framing:after{content:"";width:28%;height:74%;position:absolute;top:12%;left:36%;border:1.7px solid #fff;border-radius:45% 45% 17% 17%;opacity:.82}
-.thumb-framing:before{position:absolute;inset:0;z-index:1;content:"";background:linear-gradient(to right, transparent 33.2%,#ffffff77 33.2% 33.5%,transparent 33.5% 66.4%,#ffffff77 66.4% 66.7%,transparent 66.7%),linear-gradient(to bottom, transparent 33.2%,#ffffff77 33.2% 33.6%,transparent 33.6% 66.4%,#ffffff77 66.4% 66.8%,transparent 66.8%);pointer-events:none}
-.thumb-draft:after{content:"메뉴 가격 확인  ✓";position:absolute;bottom:10%;right:7%;font-weight:680;font-size:clamp(12px,3.7cqi,17px);background:#fff9ed;color:#432719;padding:2.3% 5%;border-radius:30px;box-shadow:0 8px 26px #391b0044}
 @media(max-width:750px){.rows .cover:before,.rows .cover:after{display:none}}
 .hero:before{background:linear-gradient(90deg,#071c2e 35%,rgba(7,28,46,.63) 48%,transparent 69%)}
 @media(max-width:1040px){.hero:before{background:linear-gradient(90deg,#071c2e 34%,rgba(7,28,46,.8) 47%,transparent 71%)}}
 @media(max-width:750px){.hero:before{background:linear-gradient(0deg,#081f33 0%,#081f33 calc(100% - 66vw),transparent calc(100% - 39vw))}.switch{left:11px;right:auto;top:10px}.hero-copy{padding-top:5vw}}
+.demo-duration{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:7px;background:#101824ed;color:white;border-radius:20px;padding:6px 12px;font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}
+.demo-duration span{font-size:10px;color:var(--lime)}
+.rows .demo-duration{display:none}
