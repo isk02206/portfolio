@@ -613,9 +613,16 @@ details:not([open])>*:not(summary){display:block}summary:after{display:none}
  #cinema .alt-films button{min-height:29px;font-size:13px;padding:4px 0}
  #cinema video{max-height:calc(98dvh - 76px)}
 }
-.match-demo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px;font-size:14px;color:var(--sub)}
-.match-demo a{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:white;min-height:44px;padding:0 16px;border-radius:8px;font-size:15px;font-weight:700}
-.match-demo a:hover{background:#1039b7}
+.match-demo{display:flex;align-items:center;flex-wrap:wrap;gap:10px 15px;margin-top:20px;color:var(--sub);font-size:14px}
+.match-demo a{display:inline-flex;align-items:center;gap:15px;padding:7px 7px 7px 20px;border-radius:40px;background:var(--blue);color:white;font-size:17px;font-weight:700;transition:background .2s,transform .2s}
+.match-demo .icon{width:36px;height:36px;padding:9px;border-radius:50%;background:var(--lime);color:var(--ink);transition:transform .25s}
+.match-demo a:is(:hover,:focus-visible){background:#1039b7;transform:translateY(-2px)}
+.match-demo a:is(:hover,:focus-visible) .icon{transform:rotate(45deg)}
+@media(max-width:450px){
+ .match-demo{flex-direction:column;align-items:stretch;text-align:center;font-size:13px}
+ .match-demo a{position:relative;justify-content:center;min-height:50px;padding:7px 50px}
+ .match-demo .icon{position:absolute;right:7px}
+}
 .project-links{display:flex;align-items:center;flex-wrap:wrap;gap:4px 22px;margin-top:7px}
 .project-links a{display:inline-flex;align-items:center;gap:5px;min-height:40px;font-size:15px;font-weight:750;color:var(--blue)}
 .project-links a:hover{text-decoration:underline;text-underline-offset:4px}

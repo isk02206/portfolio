@@ -8,7 +8,7 @@
 <meta name="description" content="손지훈의 컴퓨터 비전 연구, 현장 영상 서비스, 생성형 AI 활용과 업무 자동화 프로젝트를 소개합니다.">
 <link rel="icon" href="assets/icon.svg">
 <link rel="preload" as="font" type="font/woff2" href="assets/PretendardVariable.woff2" crossorigin>
-<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/base.css?v=match">
 </head>
 <body id="top">
 <div class="wrap">
@@ -16,6 +16,7 @@
 <a class="brand" aria-label="손지훈 포트폴리오 홈" href="index.html"><img src="assets/icon.svg" alt="">손지훈<small>AI ENGINEER</small></a>
 <nav class="topnav" aria-label="바로가기">
 <a href="#work">회사<span class="long"> 프로젝트</span></a><a href="#personal">개인<span class="long"> 프로젝트</span></a>
+<a class="shots-nav" href="shots/index.html">샷 분류</a>
 <a class="ax-nav" href="ax/index.html" aria-label="AX와 업무 자동화">AX<span class="long"> · 자동화</span></a>
 <button id="show-cv" aria-haspopup="dialog">경력 요약 <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button>
 </nav></header>
@@ -26,20 +27,16 @@
 <div class="kicker">COMPUTER VISION &nbsp;/&nbsp; APPLIED AI</div>
 <h1>코트 위 움직임을 <br>데이터로 읽습니다.</h1>
 <p>11개 매장 22개 코트에 자동 녹화 시스템을 구축하고 <br>선수의 자세와 샷을 분석하는 서비스를 개발했습니다.</p>
-<div class="hero-links"><a class="linkout" href="shots/index.html">샷 분류 과정 보기 <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-<a class="ax-more" href="ax/index.html">AX · 업무 자동화 <span aria-hidden="true">↗</span></a></div>
+<div class="match-demo">
+<div class="match-actions">
+<a class="match-try" href="https://ai.isk05104.synology.me/" target="_blank" rel="noopener noreferrer" aria-label="AI 영상 분석 체험하기 (새 탭)" aria-describedby="match-info">AI 영상 분석 체험하기
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<a class="match-films" href="2/index.html#videos"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 9.6q0-1 .9-.5l7.1 4.4q.8.5 0 1l-7.1 4.4q-.9.5-.9-.5z" fill="currentColor"/></svg><span>시연 <span class="long">영상 </span>8편</span></a>
+</div>
+<small id="match-info">Google·카카오 로그인 후 내 영상으로 스윙을 비교해 보세요.</small>
+</div>
 </div>
 <button class="switch" aria-label="자세 표시" aria-pressed="true"><i></i>자세 표시</button>
-</section>
-<section class="match-demo" aria-labelledby="match-title">
-<div>
-<h2 id="match-title">AI 경기 영상 분석</h2>
-<p id="match-info">Google 또는 카카오로 로그인한 뒤 내 경기 영상에서 하이라이트를 찾고 스윙을 비교해 보세요.</p>
-</div>
-<div class="match-actions">
-<a href="2/index.html#videos"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2a1 1 0 0 1 1.5-.87l10 6a1 1 0 0 1 0 1.74l-10 6A1 1 0 0 1 3 14Z"/></svg>시연 영상 8편</a>
-<a class="match-try" href="https://ai.isk05104.synology.me/" target="_blank" rel="noopener noreferrer" aria-label="내 영상으로 체험하기 (새 탭)" aria-describedby="match-info">내 영상으로 체험하기 <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-</div>
 </section>
 <section class="zone" id="work" aria-labelledby="work-title">
 <div class="section-head"><div><h2 id="work-title">회사 프로젝트<span class="sectionno">05</span></h2><p>산학연 공동 연구부터 매장 설치와 운영까지</p></div><div class="view" role="group" aria-label="보기 방식"><button id="grid" aria-label="카드로 보기" aria-pressed="true" title="카드로 보기"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg></button>
@@ -79,7 +76,7 @@
 <section class="zone" id="personal" aria-labelledby="personal-title">
 <div class="section-head"><div><h2 id="personal-title">개인 프로젝트<span class="sectionno">09</span></h2><p>경기 영상 분석부터 모바일 앱, 웹 서비스, 업무 자동화까지</p></div></div>
 <ul class="projects"><li><a class="project" href="2/index.html">
-<div class="cover thumb-2"><span class="id"><b>01</b>스포츠 분석</span><img class="art" src="2/media/hud-still.jpg" loading="lazy" alt=""><span class="demo-duration"><span aria-hidden="true">▶</span> 시연 8편 · 직접 체험</span></div>
+<div class="cover thumb-2"><span class="id"><b>01</b>스포츠 분석</span><img class="art" src="2/media/hud-still.jpg" loading="lazy" alt=""><span class="demo-duration match-tag"><span aria-hidden="true">▶</span> 시연 8편 · 직접 체험</span></div>
 <div><div class="cardtop"><h3>경기 분석 플레이어</h3><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
 <p class="desc">랠리의 타격 순간을 한 프레임씩 살피고, 두 스윙을 같은 시점에 맞춰 비교합니다.</p>
 <div class="stack"><span>JavaScript</span><span>YOLO</span><span>MediaPipe</span></div></div>
