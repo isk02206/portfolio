@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafaf8">
+<title>사진 구도 가이드 | 손지훈</title>
+<meta name="description" content="촬영자가 바뀌어도 같은 구도로 사진을 찍을 수 있도록 인물의 위치를 읽고 안내선을 표시합니다.">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="preload" as="font" type="font/woff2" href="../assets/PretendardVariable.woff2" crossorigin>
+<link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/cases.css">
+<link rel="stylesheet" href="../assets/demo.css">
+<script defer src="../assets/demo.js"></script>
+</head>
+<body id="top">
+<div class="wrap">
+<header class="top case-nav">
+<a class="brand" aria-label="손지훈 포트폴리오 홈" href="../index.html"><img src="../assets/icon.svg" alt="">손지훈<small>AI ENGINEER</small></a>
+<a class="back" href="../index.html#personal"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>개인 프로젝트</a></header>
+<main class="case">
+<section class="lede">
+<div class="meta"><span>개인 프로젝트</span><span>모바일 비전</span><span>스토어 출시 전</span></div>
+<h1>사진 구도 가이드</h1><p>두 사람이 카메라를 건네며 서로를 찍을 때 첫 사진의 구도를 다시 맞출 수 있게 돕는 앱입니다. 눈과 허리, 발목 위치를 기준으로 화면에 안내선을 표시합니다.</p>
+<div class="stack"><span>React Native</span><span>Swift</span><span>Vision</span><span>Kotlin</span><span>ML Kit</span></div>
+</section>
+<section class="demo" aria-labelledby="demo-title">
+<div class="demo-title"><h2 id="demo-title">시연 영상</h2><a href="#try">직접 체험하기 <span aria-hidden="true">↓</span></a></div>
+<div class="film">
+<video id="film" playsinline muted controls preload="none" poster="poster.jpg" width="1536" height="864" src="demo.mp4" aria-label="사진 구도 가이드 시연 영상, 21초, 무음" aria-describedby="transcript"></video>
+<button type="button" class="watch-demo" aria-controls="film" aria-label="사진 구도 가이드 시연 영상 재생" hidden>
+<span><svg viewBox="0 0 18 20" aria-hidden="true"><path fill="currentColor" d="M2 2Q2 0 4 1L17 9Q19 10 17 11L4 19Q2 20 2 18Z"/></svg>재생 <time datetime="PT21S">0:21</time></span>
+</button>
+</div>
+<div class="chapters" role="group" aria-label="장면부터 재생" hidden>
+<button type="button" data-seconds="0" aria-controls="film"><span>0:00</span>모드 선택</button>
+<button type="button" data-seconds="4" aria-controls="film"><span>0:04</span>첫 촬영</button>
+<button type="button" data-seconds="8" aria-controls="film"><span>0:08</span>구도 맞춤</button>
+<button type="button" data-seconds="12" aria-controls="film"><span>0:12</span>엽서 편집</button>
+<button type="button" data-seconds="16" aria-controls="film"><span>0:16</span>완성본</button>
+</div>
+<p class="caption">앱의 웹 연습 모드에서 생성한 예시 사진으로 재현했습니다. 마지막 엽서는 앱에서 내보낸 파일입니다. 휴대폰 촬영 성능은 아직 검증하지 않았습니다.</p>
+<div class="film-notes">
+<details><summary>장면 설명</summary><p id="transcript">서로 한 컷 모드에서 바닷길에 서 있는 인물의 머리와 발끝 여백을 확인합니다. 다음 인물의 눈, 허리, 발목이 안내선에 맞으면 초록색으로 표시됩니다. 두 장의 배치와 배경을 고르고 한 장의 가로 엽서로 저장합니다.</p></details>
+<a class="film-file" href="demo.mp4">MP4 열기 <span aria-hidden="true">↗</span></a>
+</div>
+</section>
+<section class="feature" id="try" aria-label="사진 위에 구도 기준점 놓기">
+<h2>사진 위에 구도 기준점 놓기</h2><p class="caption">자동으로 얻은 기준점이 불분명할 때 직접 지정하는 과정을 재구성했습니다. 슬라이더를 움직여 예시 사진에서 세 지점의 높이를 맞춰 보세요.</p>
+<div id="experiment"><div class="panel sample"><figure class="sample-photo"><img src="../assets/frame.jpg" alt="바닷가 길에 서 있는 인물의 생성 이미지"><svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="M100 0v400M200 0v400M0 133h300M0 266h300" stroke="#fff" opacity=".45"/><g id="targets"></g></svg></figure>
+<div><span class="label">수동 조정 예시</span><h3>눈높이, 허리, 발목</h3><p>사진 위 가로선은 프레임의 높이에 대한 각 지점의 위치입니다.</p>
+<div id="guides"></div>
+<div class="controls"><button id="marks" aria-pressed="true">기준점 표시</button><button id="restore">초기화</button></div></div></div></div>
+<noscript>이 예시는 자바스크립트를 켜면 직접 조작할 수 있습니다.</noscript>
+</section>
+<section class="chapter"><h2><small>01</small>촬영 가이드 설계</h2><div>
+<p>기준 사진에서 인물 위치를 읽고 다음 촬영에서 맞춰야 할 위치를 표시합니다. 전신과 반신 구도에 필요한 신체 부위가 다르기 때문에 어깨 위치처럼 판단이 불확실한 지점은 사용자가 지정할 수 있도록 했습니다.</p>
+<h3>배경 정렬과 추천 컷</h3>
+<p>iOS는 Swift와 Vision, Android는 Kotlin과 ML Kit로 관절 위치를 읽도록 구현했습니다. 관절 위치와 화면 여백에 따라 안내 문구를 바꾸고, 구도를 고정하면 기준 사진과 배경이 얼마나 맞는지도 비교합니다.</p>
+<p>별도의 베스트 3 모드에서는 같은 구도로 촬영한 사진의 선명도와 구도를 비교합니다. 추천할 근거가 충분할 때만 별표와 이유를 보여 주고, 최종 선택은 촬영자에게 맡깁니다.</p>
+<figure class="picpair"><img src="replay-marks.jpg" loading="lazy" alt="참고 사진 위에서 인물 기준점 확인"><img src="matched.jpg" loading="lazy" alt="배경과 프레임을 맞추는 카메라 예시"></figure>
+</div></section>
+<section class="chapter"><h2><small>02</small>분석과 검증</h2><div>
+<dl class="figures"><div><dt>예시 사진</dt><dd>15장</dd></div><div><dt>기준점 자동 생성</dt><dd>13장</dd></div><div><dt>수동 지정 전환</dt><dd>2장</dd></div></dl>
+<p>Mac에서 앱과 같은 Swift Vision 분석 코드를 실행했습니다. 내장 예시 15장 모두에서 자세를 검출했지만, 이 가운데 어깨가 불확실한 반신 사진 두 장은 구도 기준점을 수동으로 지정하게 했습니다.</p>
+<p>프로젝트 자동 테스트 215건을 통과했습니다. 스토어 출시 전이며, 실제 휴대폰에서의 셔터 지연과 조명에 따른 인식 성능은 아직 검증하지 않았습니다.</p>
+</div></section>
+<nav class="case-end" aria-label="프로젝트 이동"><a href="../index.html#personal"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>개인 프로젝트 목록</a><a href="../draft/index.html">모아픽 <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></nav>
+</main>
+<script defer src="../assets/labs.js"></script>
+<footer class="foot"><span>손지훈 &nbsp; / &nbsp; AI 개발 포트폴리오</span><a href="#top">맨 위로 <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</div>
+</body>
+</html>

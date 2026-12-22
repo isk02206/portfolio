@@ -1,0 +1,35 @@
+# 로컬 파일과 빌드 캐시
+.DS_Store
+.venv/
+__pycache__/
+node_modules/
+
+# 환경 설정, 인증 파일, 로컬 데이터
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.db
+*.sqlite
+*.sqlite3
+*.xlsx
+*.pdf
+*.zip
+
+# 초기 프로젝트 폴더에서는 배포용 페이지와 시연 자료만 추적
+/1/*
+!/1/index.html
+!/1/recording-demo.mp4
+!/1/recording-intro.mp4
+
+/2/*
+!/2/index.html
+!/2/media/
+
+/3/*
+!/3/index.html
+!/3/lesson-demo.mp4
+!/3/lesson-editor.jpg
+!/3/lesson-intro.mp4
+!/3/lesson-result.mp4

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafaf8">
+<title>공고핀 | 손지훈</title>
+<meta name="description" content="나라장터에서 조건에 맞는 공고를 찾고, 정정과 취소 이력을 추적해 중복 알림을 막습니다.">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="preload" as="font" type="font/woff2" href="../assets/PretendardVariable.woff2" crossorigin>
+<link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/cases.css">
+<link rel="stylesheet" href="../assets/demo.css">
+<script defer src="../assets/demo.js"></script>
+</head>
+<body id="top">
+<div class="wrap">
+<header class="top case-nav">
+<a class="brand" aria-label="손지훈 포트폴리오 홈" href="../index.html"><img src="../assets/icon.svg" alt="">손지훈<small>AI ENGINEER</small></a>
+<a class="back" href="../index.html#personal"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>개인 프로젝트</a></header>
+<main class="case">
+<section class="lede">
+<div class="meta"><span>개인 프로젝트</span><span>입찰 공고 알림</span><span>데모 공개</span></div>
+<h1>공고핀</h1><p>나라장터 용역 공고를 관심 조건으로 찾고, 신규 등록부터 정정과 취소까지 추적합니다. 같은 공고를 여러 번 받아도 한 번만 알리도록 만들었습니다.</p>
+<div class="stack"><span>TypeScript</span><span>SQLite</span><span>Playwright</span></div>
+</section>
+<section class="demo" aria-labelledby="demo-title">
+<div class="demo-title"><h2 id="demo-title">시연 영상</h2><a href="#try">직접 체험하기 <span aria-hidden="true">↓</span></a></div>
+<div class="film">
+<video id="film" playsinline muted controls preload="none" poster="poster.jpg" width="1536" height="864" src="demo.mp4" aria-label="공고핀 시연 영상, 21초, 무음" aria-describedby="transcript"></video>
+<button type="button" class="watch-demo" aria-controls="film" aria-label="공고핀 시연 영상 재생" hidden>
+<span><svg viewBox="0 0 18 20" aria-hidden="true"><path fill="currentColor" d="M2 2Q2 0 4 1L17 9Q19 10 17 11L4 19Q2 20 2 18Z"/></svg>재생 <time datetime="PT21S">0:21</time></span>
+</button>
+</div>
+<div class="chapters" role="group" aria-label="장면부터 재생" hidden>
+<button type="button" data-seconds="0" aria-controls="film"><span>0:00</span>조건 검색</button>
+<button type="button" data-seconds="4" aria-controls="film"><span>0:04</span>공고 상세</button>
+<button type="button" data-seconds="8" aria-controls="film"><span>0:08</span>알림 예시</button>
+<button type="button" data-seconds="12" aria-controls="film"><span>0:12</span>마감 정정</button>
+<button type="button" data-seconds="16" aria-controls="film"><span>0:16</span>취소 이력</button>
+</div>
+<p class="caption">가상 공고로 진행한 로컬 데모입니다. 검색 조건에 맞는 메일을 미리 보고 한 공고의 변경 이력을 확인합니다. 실제 메일은 발송하지 않았습니다.</p>
+<div class="film-notes">
+<details><summary>장면 설명</summary><p id="transcript">가상 공고 33건에서 영상 제작을 선택해 6건을 찾습니다. 가상시 홍보영상 제작 공고의 예산과 마감일을 확인한 뒤 메일 미리보기를 엽니다. 12월 23일에서 21일로 마감일이 바뀌고 공고가 취소된 뒤에도 원본과 정정 내역, 취소 사유가 함께 남습니다.</p></details>
+<a class="film-file" href="demo.mp4">MP4 열기 <span aria-hidden="true">↗</span></a>
+</div>
+</section>
+<section class="feature" id="try" aria-label="어제 공고가 늦게 도착한다면">
+<h2>어제 공고가 늦게 도착한다면</h2><p class="caption">버튼을 눌러 가상 공고를 순서대로 받아 보세요. 이 화면은 저장과 알림 판단을 재현하며 외부 메일은 보내지 않습니다.</p>
+<div id="experiment"><div class="panel split"><div><div class="label">가상 공고 &nbsp; 24-017</div><h3>공공시설 홍보 영상 제작</h3><p id="notice-desc"></p><p class="result" data-ok="true" id="notice-report" role="status"></p><div class="controls" style="margin-top:22px"><button class="primary" id="receive">정정본 받기</button><button id="again">처음부터</button></div></div><ol id="updates" class="updates"></ol></div></div>
+<noscript>이 예시는 자바스크립트를 켜면 직접 조작할 수 있습니다.</noscript>
+</section>
+<section class="chapter"><h2><small>01</small>공고 한 건의 이력</h2><div>
+<h3>조회 한도 안에서 누락 줄이기</h3>
+<p>하루 요청 한도를 수집과 상세 조회에 나눠 쓰고, 직전 수집 구간 일부를 다시 조회해 늦게 등록된 공고를 찾습니다. 겹치는 구간에서 같은 공고를 두 번 받아도 알림은 중복 발송하지 않습니다.</p>
+<h3>정정 전 금액으로 알림을 보내지 않도록</h3>
+<p>공고번호와 차수를 기준으로 같은 공고의 버전을 묶었습니다. 숫자가 커진 차수는 새 이력으로 저장하고, 이미 반영한 공고가 다시 오면 알림 건수가 늘지 않게 했습니다. 취소 뒤에 과거 차수가 도착해도 이전 공고가 다시 열리지 않습니다.</p>
+<h3>빈 값과 조건 불일치 구분</h3>
+<p>공고에 지역이나 금액이 누락됐다면 사용자의 조건을 벗어났다고 단정하지 않습니다. 확인할 수 없는 값임을 표시하고 미확인 항목을 검색에 포함할지 선택하게 했습니다.</p>
+</div></section>
+<section class="chapter"><h2><small>02</small>검증 범위</h2><div>
+<dl class="figures"><div><dt>개발 계정으로 조회한 기능</dt><dd>6개</dd></div><div><dt>원문과 대조한 용역 공고</dt><dd>18건</dd></div></dl>
+<p>실제 공공데이터를 조회한 뒤 수집한 공고가 검색 화면에 어떻게 표시되는지 원문과 대조했습니다. 지연 도착, 페이지 중복, 정정·취소와 같은 경계 조건은 테스트 데이터로 재현했습니다.</p>
+<p>단위·통합 테스트 113건과 Playwright 브라우저 테스트 11건을 통과했습니다. 현재는 데모를 배포했고 정식 출시 전입니다.</p>
+<p>개발 중에는 가상 공고와 로컬 메일함으로 알림 발송을 테스트했습니다. 위 예시는 공고 처리 이력과 알림 건수를 보여 줍니다. 실제 수신함까지 전달되는 과정과 장기간 무인 운영은 별도 검증이 필요합니다.</p>
+</div></section>
+<nav class="case-end" aria-label="프로젝트 이동"><a href="../index.html#personal"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>개인 프로젝트 목록</a><a href="../framing/index.html">사진 구도 가이드 <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></nav>
+</main>
+<script defer src="../assets/labs.js"></script>
+<footer class="foot"><span>손지훈 &nbsp; / &nbsp; AI 개발 포트폴리오</span><a href="#top">맨 위로 <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</div>
+</body>
+</html>

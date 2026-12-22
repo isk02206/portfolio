@@ -32,4 +32,4 @@
 
 ## 저장소 구성
 
-이 저장소의 기본 브랜치에는 프로젝트 소개와 링크가 있습니다. GitHub Pages는 [`gh-pages` 브랜치](https://github.com/isk02206/portfolio/tree/gh-pages)에서 사이트와 시연 자료를 제공합니다.
+GitHub Pages는 `main` 브랜치의 루트에서 포트폴리오 페이지와 시연 자료를 배포합니다.

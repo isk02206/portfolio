@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafaf8">
+<title>AI 자세 코치와 연습 리포트 | 손지훈</title>
+<meta name="description" content="테니스 스윙에서 관절 위치를 추출해 코치 영상과 비교하고 반복되는 피드백을 정리한 모바일 자세 코칭 기능입니다.">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="preload" as="font" type="font/woff2" href="../assets/PretendardVariable.woff2" crossorigin>
+<link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/cases.css">
+<link rel="stylesheet" href="../assets/demo.css">
+<script defer src="../assets/demo.js"></script>
+<link rel="stylesheet" href="style.css">
+<script defer src="swing.js"></script>
+<script defer src="compare.js"></script>
+</head>
+<body id="top">
+<div class="wrap">
+<header class="top case-nav">
+<a class="brand" aria-label="손지훈 포트폴리오 홈" href="../index.html"><img src="../assets/icon.svg" alt="">손지훈<small>AI ENGINEER</small></a>
+<a class="back" href="../index.html#work"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>회사 프로젝트</a></header>
+<main class="case">
+<section class="lede">
+<div class="meta"><span>회사 프로젝트</span><span>컴퓨터 비전</span><span>앱 기능 출시</span></div>
+<h1>AI 자세 코치와 연습 리포트</h1>
+<p>스윙 영상에서 관절 위치를 추출해 코치의 시범 동작과 비교하는 알고리즘을 개발하고 모바일 앱에 연동했습니다. 혼자 연습한 뒤에도 어떤 구간에서 자세가 달라졌는지 다시 볼 수 있습니다.</p>
+<div class="stack"><span>OpenPifPaf</span><span>Python</span><span>OpenCV</span></div>
+</section>
+<section class="demo" aria-labelledby="demo-title">
+<div class="demo-title"><h2 id="demo-title">시연 영상</h2><a href="#try">스윙 직접 비교하기 <span aria-hidden="true">↓</span></a></div>
+<div class="film">
+<video id="film" playsinline muted controls preload="none" poster="poster.jpg" width="1536" height="864" src="demo.mp4" aria-label="AI 자세 코치 시연 영상, 25초, 무음" aria-describedby="transcript"></video>
+<button type="button" class="watch-demo" aria-controls="film" aria-label="AI 자세 코치 시연 영상 재생" hidden>
+<span><svg viewBox="0 0 18 20" aria-hidden="true"><path fill="currentColor" d="M2 2Q2 0 4 1L17 9Q19 10 17 11L4 19Q2 20 2 18Z"/></svg>재생 <time datetime="PT25S">0:25</time></span>
+</button>
+</div>
+<div class="chapters" role="group" aria-label="장면부터 재생" hidden>
+<button type="button" data-seconds="0" aria-controls="film"><span>0:00</span>코트 배치</button>
+<button type="button" data-seconds="5" aria-controls="film"><span>0:05</span>앱 화면</button>
+<button type="button" data-seconds="10" aria-controls="film"><span>0:10</span>동작 재현</button>
+<button type="button" data-seconds="15" aria-controls="film"><span>0:15</span>피드백</button>
+<button type="button" data-seconds="20" aria-controls="film"><span>0:20</span>일관성</button>
+</div>
+<p class="caption">코트 배치도와 실제 앱 화면을 편집한 영상입니다. 10~15초의 포핸드 동작은 비교 방법을 설명하기 위해 애니메이션으로 재현했습니다.</p>
+<div class="film-notes">
+<details><summary>장면 설명</summary><p id="transcript">측면 카메라 두 대가 백핸드와 포핸드를 각각 촬영합니다. 앱에서 연습자와 코치의 백핸드를 위아래로 놓고 스윙 궤적과 관절 위치를 확인합니다. 포핸드 애니메이션은 공이 라켓에 닿는 순간 멈춰 두 사람의 팔꿈치 각도를 보여 줍니다. 이어서 실제 앱의 연습 리포트에서 스윙 열 번에 공통으로 나온 피드백과 자세 정확도, 일관성 그래프를 살펴봅니다.</p></details>
+<a class="film-file" href="demo.mp4">MP4 열기 <span aria-hidden="true">↗</span></a>
+</div>
+</section>
+<section class="feature" id="try" aria-labelledby="compare-title">
+<h2 id="compare-title">타점에서 두 자세 비교하기</h2>
+<p class="caption">슬라이더를 움직이거나 관심 있는 구간을 골라 보세요. 아래 각도는 시연용으로 만든 포핸드 애니메이션의 관절 좌표로 계산했습니다.</p>
+<noscript><p>프레임 비교는 자바스크립트를 켜면 사용할 수 있습니다. 위 영상의 10초 지점에서도 볼 수 있습니다.</p></noscript>
+<div id="court" class="panel" hidden>
+<div class="row">
+<span class="label">포핸드 비교</span>
+<div class="controls"><button id="joints" type="button" aria-pressed="true">관절 표시</button><button id="trail" type="button" aria-pressed="true">손목 궤적</button></div>
+</div>
+<div class="players">
+<figure><figcaption><strong>코치</strong><span id="coach-angle"></span></figcaption>
+<canvas width="640" height="400" id="reference" role="img" aria-label="남색 옷을 입은 코치의 포핸드 예시"></canvas></figure>
+<figure><figcaption><strong>연습자</strong><span id="player-angle"></span></figcaption>
+<canvas width="640" height="400" id="player" role="img" aria-label="주황색 옷을 입은 연습자의 포핸드 예시"></canvas></figure>
+</div>
+<div class="range-label"><label for="frame">스윙 구간 · <span id="phase"></span></label><span id="counter"></span></div>
+<input type="range" id="frame" min="0" max="59" value="30" aria-label="스윙 프레임">
+<div class="row transport">
+<div class="controls">
+<button id="prev" type="button" aria-label="이전 프레임">−1 프레임</button>
+<button id="motion" type="button" class="primary">재생</button>
+<button id="next" type="button" aria-label="다음 프레임">+1 프레임</button>
+</div>
+<label class="speed">속도 <select id="rate" aria-label="재생 속도"><option value="0.25">0.25배</option><option value="0.5" selected>0.5배</option><option value="1">1배</option></select></label>
+</div>
+<div class="explain">
+<div class="controls" role="group" aria-label="주요 구간으로 이동">
+<button type="button" data-frame="21">백스윙</button>
+<button type="button" data-frame="30">타점</button>
+<button type="button" data-frame="38">팔로스루</button>
+</div>
+<p id="observation"></p>
+</div>
+</div>
+</section>
+<section class="chapter"><h2><small>01</small>촬영부터 앱 연동까지</h2><div>
+<h3>스윙 방향에 따라 달라지는 촬영 위치</h3>
+<p>볼 머신을 마주 보는 연습자의 양쪽에 카메라를 한 대씩 배치했습니다. 백핸드는 왼쪽 카메라, 포핸드는 오른쪽 카메라로 촬영해 스윙할 때 팔과 몸통이 어떻게 움직이는지 측면에서 볼 수 있게 했습니다.</p>
+<h3>자세를 비교할 수 있는 영상 만들기</h3>
+<p>Python과 OpenCV로 영상을 처리하고 OpenPifPaf로 어깨, 팔꿈치, 손목 등 주요 관절의 좌표를 추출했습니다. 이 좌표로 코치의 시범 동작과 연습자의 자세를 비교하고, 스윙 구간별로 피드백을 제공하는 알고리즘을 구현했습니다.</p>
+<p>앱에서는 두 영상을 위아래로 놓고 재생 속도를 늦추거나 한 프레임씩 이동할 수 있습니다. 궤적을 켜면 스윙이 지나온 경로를, 관절 표시를 켜면 특정 순간에 팔과 어깨가 놓인 위치를 볼 수 있습니다.</p>
+<div class="captures">
+<figure><a href="path.jpg" aria-label="스윙 궤적 화면 크게 보기"><img src="path.jpg" alt="백핸드에서 연습자의 스윙 궤적이 주황색으로 표시된 앱 화면" width="436" height="706" loading="lazy"></a><figcaption>스윙 궤적</figcaption></figure>
+<figure><a href="points.jpg" aria-label="관절 위치 화면 크게 보기"><img src="points.jpg" alt="관절이 빨간색으로 표시된 연습 영상과 아래쪽의 코치 영상" width="436" height="706" loading="lazy"></a><figcaption>관절 위치</figcaption></figure>
+</div>
+</div></section>
+<section class="chapter"><h2><small>02</small>다음 연습의 우선순위</h2><div>
+<h3>한 번의 실수와 반복되는 습관 구분하기</h3>
+<p>스윙 하나에서 여러 부위의 피드백이 나올 때, 연습자는 어디부터 고쳐야 할지 판단하기 어렵습니다. 그래서 한 회차의 스윙을 모아 같은 피드백이 나온 횟수를 세고, 자주 나온 항목부터 보여 줬습니다.</p>
+<div class="report">
+<a href="feedback.jpg" aria-label="종합 피드백 화면 크게 보기"><img src="feedback.jpg" loading="lazy" width="500" height="646" alt="팔꿈치 피드백 10회, 자세 정확도 평균 87%, 자세 일관성 평균 96%가 기록된 앱 화면"></a>
+<div><h3>백핸드 10회 연습 기록</h3>
+<p>오른쪽 팔꿈치에 관한 피드백은 10번 모두, 왼쪽 골반에 관한 피드백은 3번 나왔습니다. 다음 연습에서는 팔꿈치가 어떻게 움직였는지 영상을 먼저 살펴볼 수 있습니다.</p>
+<p>코치와 얼마나 비슷한지 보여 주는 <strong>자세 정확도는 87%</strong>, 내 동작을 얼마나 일정하게 반복했는지 보여 주는 <strong>자세 일관성은 96%</strong>였습니다.</p></div>
+</div>
+<p class="caption">화면의 84%는 개별 스윙의 자세 점수입니다. 87%와 96%는 이 연습 회차의 평균이며, AI 모델의 성능과는 별개의 지표입니다.</p>
+<h3>반복 동작을 그래프로 읽기</h3>
+<p>스윙마다 라켓을 뒤로 뺀 지점과 공을 친 뒤 동작을 마친 지점을 그래프에 표시했습니다. 두 지점의 높이를 각각 이어 보면 어느 스윙에서 동작의 크기가 달라졌는지 확인할 수 있습니다.</p>
+</div></section>
+<nav class="case-end" aria-label="프로젝트 이동"><a href="../index.html#work"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>회사 프로젝트 목록</a><a href="../shots/index.html">샷 분류와 선수 추적 <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></nav>
+</main>
+<footer class="foot"><span>손지훈 &nbsp; / &nbsp; AI 개발 포트폴리오</span><a href="#top">맨 위로 <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</div>
+</body>
+</html>

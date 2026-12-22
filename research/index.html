@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafaf8">
+<title>영상 기반 관절각 추정 | 손지훈</title>
+<meta name="description" content="스마트폰 영상에서 구한 관절 각도를 모션캡처와 비교하고, 관절을 굽힌 정도에 따라 달라지는 오차를 보정했습니다.">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="preload" as="font" type="font/woff2" href="../assets/PretendardVariable.woff2" crossorigin>
+<link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/cases.css">
+</head>
+<body id="top">
+<div class="wrap">
+<header class="top case-nav">
+<a class="brand" aria-label="손지훈 포트폴리오 홈" href="../index.html"><img src="../assets/icon.svg" alt="">손지훈<small>AI ENGINEER</small></a>
+<a class="back" href="../index.html#work"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>회사 프로젝트</a></header>
+<main class="case">
+<section class="lede">
+<div class="meta"><span>회사 프로젝트</span><span>산학연 R&D</span></div>
+<h1>영상 기반 관절각 추정</h1><p>스마트폰 한 대로 촬영한 영상에서 관절 각도를 어느 범위까지 신뢰할 수 있을까? 산학연 공동 예비연구의 책임연구자로서 실험 설계와 구현, 기준 장비와의 비교, 결과 보고를 맡았습니다.</p>
+<div class="stack"><span>OpenPifPaf</span><span>Python</span><span>OpenCV</span></div>
+</section>
+<section class="feature" aria-label="두 측정값의 차이 보기">
+<h2>두 측정값의 차이 보기</h2><p class="caption">팔꿈치를 예로 든 설명용 도식입니다. 두 각도를 움직이면 같은 기준점에서 계산한 절대 오차가 바뀝니다. 실제 연구 표본은 포함하지 않았습니다.</p>
+<div id="experiment"><div class="panel angle-panel split">
+<figure><svg viewBox="0 0 450 330" role="img" aria-label="공통 어깨와 팔꿈치에서 뻗은 기준 팔과 영상 추정 팔">
+<g fill="none" stroke="#444968"><circle cx="220" cy="164" r="139"/><circle cx="220" cy="164" r="91"/><path d="M20 164h410M220 10v308" stroke-dasharray="4 5"/></g>
+<path d="M69 164H220" stroke="#d7deec" stroke-width="13" stroke-linecap="round"/>
+<path id="arc" fill="#c8fa5530" stroke="#c8fa55" stroke-width="1.5"/>
+<g stroke-linecap="round" fill="none"><path id="ref-arm" stroke="#a9a7ff" stroke-width="11"/><path id="phone-arm" stroke="#fff" stroke-dasharray="9 11" stroke-width="5"/></g>
+<g stroke="#161936" stroke-width="3"><circle cx="69" cy="164" r="9" fill="#eee"/><circle cx="220" cy="164" r="11" fill="#d0fd70"/><circle id="ref-end" r="10" fill="#a9a7ff"/><circle id="phone-end" r="7" fill="white"/></g>
+<g font-size="16" fill="white" text-anchor="middle"><text x="69" y="196">어깨</text><text x="220" y="199">팔꿈치</text></g></svg><figcaption>보라색 실선은 기준값, 흰 점선은 영상 추정값</figcaption></figure>
+<div><div class="label">각도 비교 시뮬레이션</div>
+<div class="measure"><div><span>기준 각도</span><b id="ref-val">90°</b></div><div><span>영상 추정</span><b id="phone-val">104°</b></div><div><span>절대 오차</span><b id="error-val">14°</b></div></div>
+<label for="ref">모션캡처 각도</label><input type="range" min="30" max="175" value="90" id="ref"><label for="phone">스마트폰 영상 추정각</label><input type="range" min="30" max="175" value="104" id="phone">
+<div class="row"><button id="reset">처음 각도로</button><p class="fine">단위 °</p></div></div></div></div>
+<noscript>이 예시는 자바스크립트를 켜면 직접 조작할 수 있습니다.</noscript>
+</section>
+<section class="chapter"><h2><small>01</small>측정 기준 정하기</h2><div>
+<p>대학 동력학 연구실과 함께 같은 동작을 스마트폰 카메라와 모션캡처 장비로 촬영했습니다. 모션캡처에서 측정한 각도를 기준값으로 정하고 영상에서 계산한 관절 각도와 비교했습니다.</p>
+<h3>좌표 세 개를 각도 하나로</h3>
+<p>OpenPifPaf로 인체 관절 좌표를 추출했습니다. 위 예시에서는 팔꿈치를 꼭짓점으로 놓고 어깨와 손목을 잇는 두 벡터 사이의 각도를 구합니다. 뼈 길이가 다르더라도 두 벡터의 방향으로 각도를 비교할 수 있습니다.</p>
+</div></section>
+<section class="chapter"><h2><small>02</small>오차가 커지는 조건</h2><div>
+<h3>관절을 굽힌 정도에 따라 나눠 보기</h3>
+<p>모든 동작을 하나의 평균으로 요약하면 특정 자세에서 커지는 오차가 가려질 수 있습니다. 관절 가동 범위와 오차의 관계를 분석하고 영상으로 관절 각도를 추정하기에 적합한 범위를 찾았습니다.</p>
+<h3>측정값과 추정값의 차이를 보정하기</h3>
+<p>모션캡처 측정각과 영상 추정각의 상관관계를 분석해 보정 알고리즘을 설계했습니다. 연구실과는 촬영 조건과 비교 기준을 조율했고, 결과 보고서에는 오차를 확인한 조건과 후속 연구 방향을 함께 담았습니다.</p>
+</div></section>
+<section class="chapter"><h2><small>03</small>예비연구 결과</h2><div>
+<dl class="figures"><div><dt>해당 실험의 보정 후 관절각 추정 정확도</dt><dd>90% 이상</dd></div></dl>
+<p>모션캡처 측정값과 비교한 예비연구 결과입니다. 위 도식의 각도 차이와는 별개의 수치입니다. 촬영 조건과 관절 가동 범위가 달라지는 환경까지 일반화할 수 없으므로 이 결과는 해당 실험 범위에서만 해석했습니다.</p>
+</div></section>
+<nav class="case-end" aria-label="프로젝트 이동"><a href="../index.html#work"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>회사 프로젝트 목록</a><a href="../1/index.html">코트 자동 녹화 <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></nav>
+</main>
+<script defer src="../assets/labs.js"></script>
+<footer class="foot"><span>손지훈 &nbsp; / &nbsp; AI 개발 포트폴리오</span><a href="#top">맨 위로 <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer>
+</div>
+</body>
+</html>

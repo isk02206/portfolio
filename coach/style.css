@@ -1,0 +1,38 @@
+.players,.captures,.report{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+.players{margin:22px 0 18px}
+.players figcaption{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
+.players strong{display:flex;align-items:center;gap:8px;font-weight:680;font-size:18px}
+.players strong::before{content:'';width:10px;height:10px;border-radius:50%;background:#8ebdf6}
+.players figure+figure strong::before{background:#ff8655}
+.players span{color:var(--lime);font-size:15px;font-weight:560;font-variant-numeric:tabular-nums}
+.players canvas{width:100%;height:auto;display:block;border-radius:11px}
+#counter{color:var(--lt);font:520 14px var(--mono)}
+#motion{min-width:7.5em}
+.speed{display:flex;gap:10px;align-items:center;color:var(--lt);font-size:14px}
+.speed select{padding:7px 9px;border:1px solid #ffffff45;background:#193445;font-size:15px;color:#fff;border-radius:8px;cursor:pointer}
+#court .explain{margin-top:23px;padding-top:20px}
+#observation{margin-top:12px;min-height:1.65em}
+.captures{background:#e2eeeb;border-radius:16px;padding:clamp(15px,2.5vw,32px);margin-top:24px;justify-content:center;grid-template-columns:repeat(2,minmax(0,225px))}
+.captures img,.report img{width:100%;height:auto;box-shadow:0 4px 14px #0c243822;border-radius:8% / 5%}
+.captures figcaption{text-align:center;font-size:15px;font-weight:650;margin-top:12px;color:#294c47}
+.captures a,.report a{display:block}
+.report{margin:26px 0 20px;grid-template-columns:40% 1fr;align-items:center}
+.report img{border-radius:7% / 5.5%}
+.chapter .caption{margin-bottom:26px;line-height:1.65}
+@media(max-width:650px) {
+ .panel#court{padding:16px}
+ .players{grid-template-columns:1fr;gap:12px;margin:17px 0}
+ .players figcaption{margin-bottom:6px}
+ .players strong{font-size:15px}
+ .players span,.speed select,#counter,.captures figcaption{font-size:13px}
+ #court .row,.panel .controls{gap:8px}
+ #court button{padding:9px 11px}
+ .transport .controls{flex:1 0 100%;display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:5px}
+ #court .transport button{padding-inline:3px;min-width:0}
+ .speed{margin-left:auto}
+ #court .explain{margin-top:12px;padding-top:14px}
+ #observation{font-size:14px;min-height:3.3em}
+ .report{grid-template-columns:1fr;gap:23px}
+ .report a{width:min(92%,310px);margin:auto}
+}
+@media(max-width:390px){#court button{font-size:13px;padding:8px}#court .controls{gap:5px}}
