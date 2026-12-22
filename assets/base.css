@@ -43,6 +43,24 @@ img,svg,video{display:block;max-width:100%}
 .switch[aria-pressed=true] i{background:var(--lime)}
 .switch[aria-pressed=true] i:after{background:#142032;transform:translateX(10px)}
 .zone{margin-top:clamp(48px,5vw,75px)}
+.match-demo{display:flex;align-items:center;justify-content:space-between;gap:18px 28px;padding:25px 0;border-bottom:1px solid var(--line)}
+.match-demo h2{font-size:21px;line-height:1.3;letter-spacing:-.04em}
+.match-demo p{margin-top:5px;color:var(--muted);font-size:15px;line-height:1.55;text-wrap:pretty}
+.match-actions,.match-actions a{display:flex;align-items:center}
+.match-actions{flex:none;gap:24px}
+.match-actions a{gap:8px;min-height:46px;font-size:15px;font-weight:650}
+.match-actions a:hover{color:var(--green)}
+.match-actions .match-try{background:var(--green);color:white;padding:0 18px;border-radius:9px}
+.match-actions .match-try:hover{background:#055849;color:white}
+.match-demo + .zone{margin-top:clamp(34px,3.5vw,52px)}
+@media(max-width:750px){
+ .match-demo{flex-direction:column;align-items:stretch;gap:13px;padding:20px 0}
+ .match-demo h2{font-size:19px}
+ .match-demo p,.match-actions a{font-size:14px}
+ .match-actions{gap:16px;flex-wrap:wrap}
+ .match-actions a{min-height:44px;gap:6px}
+ .match-actions .match-try{padding:0 13px}
+}
 .section-head{justify-content:space-between;margin-bottom:26px;gap:16px}
 .section-head h2{font-weight:745;font-size:clamp(28px,2.5vw,39px);line-height:1.26;letter-spacing:-.05em}
 .sectionno{font-size:.46em;color:var(--green);margin-left:10px;vertical-align:top;display:inline-block;margin-top:.35em;letter-spacing:0}
@@ -119,10 +137,15 @@ body:not(.rows) .coach-pick .cover .id{top:auto;bottom:12px;left:12px}
 #personal .ax-pick .demo-duration{left:12px;right:auto}
 .ax-pick .demo-duration span{font-size:14px;line-height:1}
 @media(min-width:1041px){
- body:not(.rows) #personal .projects{grid-template-columns:repeat(6,minmax(0,1fr))}
- #personal .projects>li{grid-column:span 2}
- #personal .projects>.ax-pick{grid-column:span 3}
- #personal .ax-pick .cover{aspect-ratio:2.04}
+ #work .projects{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #work .projects>li{grid-column:span 2}
+ #work .projects>li:nth-child(-n+2){grid-column:span 3}
+ body:not(.rows) #work li:nth-child(n+3) .cover{aspect-ratio:1.65}
+}
+@media(min-width:751px) and (max-width:1040px){
+ .projects>li:first-child{grid-column:1/-1}
+ body:not(.rows) .projects>li:first-child .project{display:grid;grid-template-columns:1fr 1fr;gap:clamp(23px,2.5vw,38px);align-items:center}
+ body:not(.rows) .projects>li:first-child .cardtop{margin-top:0}
 }
 @media(max-width:750px){
  .hero-links{margin-top:21px;gap:6px 14px}

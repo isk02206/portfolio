@@ -460,11 +460,11 @@ details:not([open])>*:not(summary){display:block}summary:after{display:none}
 /* Show all eight films in the opening spread. */
 .hero{grid-template-rows:auto 1fr}
 .hero-copy{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-start;padding:20px clamp(28px,3.3vw,52px) 30px 0}
-.hero-gallery{margin-top:auto;padding-top:clamp(18px,2vw,32px)}
+.hero-gallery{margin-top:auto;padding-top:clamp(18px,2vw,32px);scroll-margin-top:clamp(20px,100svh - 345px,560px)}
 .gallery-caption{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1.5px solid var(--ink);padding:0 0 11px}
 .gallery-caption h3{display:flex;align-items:center;gap:9px;font-size:19px;letter-spacing:-.04em}
 .gallery-caption b,.navfilm .count{font:700 12px/1 var(--mono);letter-spacing:.01em;background:var(--blue);color:white;padding:4px 7px;border-radius:99px}
-.gallery-caption .mono{font-size:11px;color:#47535e;letter-spacing:.07em}
+.gallery-caption span{font-size:13px;color:var(--sub)}
 .hero-films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,2vw,32px)}
 .hero-films button{display:flex;align-items:center;gap:11px;padding:0 2px;min-height:clamp(49px,4vw,60px);border-bottom:1px solid #cbd0cb;line-height:1.25;font-weight:700;font-size:clamp(15px,1.16vw,17px);letter-spacing:-.035em}
 .hero-films .time{margin-left:auto;color:#5d6872;font-size:12px;letter-spacing:-.01em;font-weight:400}
@@ -534,7 +534,6 @@ details:not([open])>*:not(summary){display:block}summary:after{display:none}
  .hero-gallery{padding-top:21px}
  .gallery-caption{padding-bottom:10px}
  .gallery-caption h3{font-size:17px}
- .gallery-caption .mono{font-size:10px}
  .hero-films{gap:0 16px}
  .hero-films button{min-height:52px;font-size:14px;gap:7px;padding:0;letter-spacing:-.045em}
  .hero-films .time{font-size:11px}
@@ -553,7 +552,6 @@ details:not([open])>*:not(summary){display:block}summary:after{display:none}
  .hero-films button{gap:5px}
  .hero-films .time,.closing .reels button .time{font-size:10.5px}
  .hero-films{column-gap:13px}
- .gallery-caption .mono{font-size:10px}
 }
 @media(max-width:380px){
  .hero-films button,.closing .reels button{font-size:13px}
@@ -615,6 +613,9 @@ details:not([open])>*:not(summary){display:block}summary:after{display:none}
  #cinema .alt-films button{min-height:29px;font-size:13px;padding:4px 0}
  #cinema video{max-height:calc(98dvh - 76px)}
 }
+.match-demo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px;font-size:14px;color:var(--sub)}
+.match-demo a{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:white;min-height:44px;padding:0 16px;border-radius:8px;font-size:15px;font-weight:700}
+.match-demo a:hover{background:#1039b7}
 .project-links{display:flex;align-items:center;flex-wrap:wrap;gap:4px 22px;margin-top:7px}
 .project-links a{display:inline-flex;align-items:center;gap:5px;min-height:40px;font-size:15px;font-weight:750;color:var(--blue)}
 .project-links a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -630,7 +631,7 @@ details:not([open])>*:not(summary){display:block}summary:after{display:none}
  .head .navfilm{min-height:40px}
 }
 @media(max-width:355px){.project-links a{font-size:13px}}
-@media print{.project-links,.credits-nav{display:none}}
+@media print{.project-links,.credits-nav,.match-demo{display:none}}
 </style>
 </head>
 <body id="top">
@@ -657,9 +658,13 @@ details:not([open])>*:not(summary){display:block}summary:after{display:none}
 <div class="hero-copy">
 <h2>경기 분석 플레이어</h2>
 <p>테니스와 피클볼 경기에서 랠리를 찾아 원본 영상에 표시했습니다. 스윙을 한 프레임씩 살펴보고 원하는 구간만 MP4로 저장할 수 있습니다.</p>
+<div class="match-demo">
+<a href="https://ai.isk05104.synology.me/" target="_blank" rel="noopener noreferrer" aria-label="내 영상으로 체험하기 (새 탭)" aria-describedby="match-login">내 영상으로 체험하기 <svg class="icon" aria-hidden="true"><use href="#diag"/></svg></a>
+<span id="match-login">Google 또는 카카오 로그인 필요</span>
+</div>
 <div class="project-links"><a href="#hud">랠리 시뮬레이션 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
 <a href="#proof">검증 결과와 한계 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
-<div class="hero-gallery" id="videos"><div class="gallery-caption"><h3 id="gallery-title">시연 영상 <b>08</b></h3><span class="mono">VIDEO LIBRARY</span></div>
+<div class="hero-gallery" id="videos"><div class="gallery-caption"><h3 id="gallery-title">시연 영상 <b>08</b></h3><span>로그인 없이 시청 가능</span></div>
 <div class="hero-films" role="group" aria-labelledby="gallery-title"><button data-film="intro" aria-label="프로젝트 소개 재생, 01:12"><span class="watch"><svg class="play" aria-hidden="true"><use href="#play"/></svg></span><span>프로젝트 소개</span><span class="time">01:12</span></button>
 <button data-film="main" aria-label="하이라이트 생성 재생, 00:26"><span class="watch"><svg class="play" aria-hidden="true"><use href="#play"/></svg></span><span>하이라이트 생성</span><span class="time">00:26</span></button>
 <button data-film="hud" aria-label="경기 HUD 해설 재생, 00:24"><span class="watch"><svg class="play" aria-hidden="true"><use href="#play"/></svg></span><span>경기 HUD 해설</span><span class="time">00:24</span></button>
@@ -752,7 +757,7 @@ details:not([open])>*:not(summary){display:block}summary:after{display:none}
 <section class="part dark" id="lab">
 <div class="wrap">
 <div class="sectionhead"><div><div class="eyebrow">03 &nbsp; / &nbsp; EXTRA TOOLS</div><h2>스윙 분석과 영상 편집</h2></div>
-<div style="max-width:470px"><p style="width:100%">손목 궤적을 확인하고 두 스윙을 나란히 비교할 수 있습니다. 앱 홈 하단에서 Match Lab 로고를 다섯 번 누르면 실험용 도구 다섯 가지가 열립니다.</p><button class="gate" data-film="figure"><span class="gate-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>숨은 메뉴부터 피규어 저장까지 <svg class="icon" aria-hidden="true"><use href="#diag"/></svg></button></div>
+<div style="max-width:470px"><p style="width:100%">손목 궤적을 확인하고 두 스윙을 나란히 비교할 수 있습니다. 시연 영상에서 숨은 메뉴로 열었던 도구는 현재 서비스의 ‘분석 도구’ 메뉴에서 선택할 수 있습니다.</p><button class="gate" data-film="figure"><span class="gate-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>숨은 메뉴부터 피규어 저장까지 <svg class="icon" aria-hidden="true"><use href="#diag"/></svg></button></div>
 </div>
 <div class="tabs" role="group" aria-label="분석과 편집 도구 선택"></div>
 <div class="lab-body">
