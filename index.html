@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fafaf8">
 <title>AI 개발 포트폴리오 | 손지훈</title>
-<meta name="description" content="손지훈의 컴퓨터 비전 연구, 현장 영상 서비스, 생성형 AI 활용과 업무 자동화 프로젝트를 소개합니다.">
+<meta name="description" content="손지훈의 Human Pose Estimation과 컴퓨터 비전 연구, 현장 영상 서비스, 생성형 AI 활용과 업무 자동화 프로젝트를 소개합니다.">
 <link rel="icon" href="assets/icon.svg">
 <link rel="preload" as="font" type="font/woff2" href="assets/PretendardVariable.woff2" crossorigin>
-<link rel="stylesheet" href="assets/base.css?v=match">
+<link rel="stylesheet" href="assets/base.css?v=pose">
 </head>
 <body id="top">
 <div class="wrap">
@@ -24,7 +24,7 @@
 <section class="hero">
 <div class="hero-photo"><svg viewBox="0 0 430 430" aria-hidden="true" fill="none"><g stroke="#d8ff79" stroke-width="1.05" stroke-linejoin="round"><path d="M85 148 111 169 149 170 231 176 272 157 296 146M149 170 135 217 101 230 60 267M135 217 184 229 236 236 290 282M184 229 231 176"/><circle cx="399" cy="96" r="10" stroke-dasharray="3 2"/></g><circle cx="85" cy="148" r="2.95" fill="#defb74" stroke="#14332f" stroke-width=".8"/><circle cx="111" cy="169" r="2.95" fill="#defb74" stroke="#14332f" stroke-width=".8"/><circle cx="149" cy="170" r="2.95" fill="#defb74" stroke="#14332f" stroke-width=".8"/><circle cx="231" cy="176" r="2.95" fill="#defb74" stroke="#14332f" stroke-width=".8"/><circle cx="272" cy="157" r="2.95" fill="#defb74" stroke="#14332f" stroke-width=".8"/><circle cx="296" cy="146" r="2.95" fill="#defb74" stroke="#14332f" stroke-width=".8"/><circle cx="135" cy="217" r="2.95" fill="#defb74" stroke="#14332f" stroke-width=".8"/><circle cx="184" cy="229" r="2.95" fill="#defb74" stroke="#14332f" stroke-width=".8"/><circle cx="101" cy="230" r="2.95" fill="#defb74" stroke="#14332f" stroke-width=".8"/><circle cx="60" cy="267" r="2.95" fill="#defb74" stroke="#14332f" stroke-width=".8"/><circle cx="236" cy="236" r="2.95" fill="#defb74" stroke="#14332f" stroke-width=".8"/><circle cx="290" cy="282" r="2.95" fill="#defb74" stroke="#14332f" stroke-width=".8"/></svg></div>
 <div class="hero-copy">
-<div class="kicker">COMPUTER VISION &nbsp;/&nbsp; APPLIED AI</div>
+<div class="kicker"><span class="wide">COMPUTER VISION &nbsp;/&nbsp;</span> HUMAN POSE ESTIMATION</div>
 <h1>코트 위 움직임을 <br>데이터로 읽습니다.</h1>
 <p>11개 매장 22개 코트에 자동 녹화 시스템을 구축하고 <br>선수의 자세와 샷을 분석하는 서비스를 개발했습니다.</p>
 <div class="match-demo">
@@ -38,6 +38,23 @@
 </div>
 <button class="switch" aria-label="자세 표시" aria-pressed="true"><i></i>자세 표시</button>
 </section>
+<section class="zone pose" id="pose" aria-labelledby="pose-title">
+<div class="section-head"><div><h2 id="pose-title">Human Pose Estimation</h2><p>자세 추정으로 영상에서 관절을 추출해 관절각 측정, 샷 판별, 자세 비교, 선수 추적에 활용했습니다.</p></div></div>
+<div class="pose-flow">
+<ol class="pose-steps">
+<li><small>01</small><b>영상</b><span>스마트폰 · 코트 카메라</span></li>
+<li><small>02</small><b>자세 추정</b><span>OpenPifPaf · MediaPipe<br>YOLO Pose</span></li>
+<li><small>03</small><b>관절 좌표</b><span>어깨 · 팔꿈치 · 손목 · 발목</span></li>
+</ol>
+<ul class="pose-uses">
+<li><a href="research/index.html"><b>관절각 측정</b><span>모션캡처와 비교하고 오차 보정</span></a></li>
+<li><a href="shots/index.html"><b>샷 판별</b><span>포핸드 · 백핸드 · 서브 분류</span></a></li>
+<li><a href="coach/index.html"><b>자세 비교</b><span>코치와 연습자의 관절 위치 비교</span></a></li>
+<li><a href="shots/index.html#report"><b>이동 분석</b><span>발 위치로 이동 거리와 히트맵 계산</span></a></li>
+</ul>
+</div>
+<p class="pose-note">자세 추정에는 사전학습 모델을 사용했습니다. 관절각 보정, 특징 설계, 샷 분류 모델 학습, 선수 재연결은 직접 구현했습니다.</p>
+</section>
 <section class="zone" id="work" aria-labelledby="work-title">
 <div class="section-head"><div><h2 id="work-title">회사 프로젝트<span class="sectionno">05</span></h2><p>산학연 공동 연구부터 매장 설치와 운영까지</p></div><div class="view" role="group" aria-label="보기 방식"><button id="grid" aria-label="카드로 보기" aria-pressed="true" title="카드로 보기"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg></button>
 <button id="list" aria-label="목록으로 보기" aria-pressed="false" title="목록으로 보기"><svg viewBox="0 0 18 17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 3h3M6 3h11M1 8.5h3M6 8.5h11M1 14h3M6 14h11"/></svg></button></div></div>
@@ -46,19 +63,19 @@
 <div class="cover"><span class="id"><b>01</b>자세 분석</span><img class="art" src="coach/preview.jpg" loading="lazy" alt=""><span class="demo-duration"><span aria-hidden="true">▶</span> 시연 0:25</span></div>
 <div><div class="cardtop"><h3>AI 자세 코치와 연습 리포트</h3><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
 <p class="desc">코치와 연습자의 스윙을 관절별로 비교하는 기능을 개발했습니다. 앱에서 자주 나온 피드백을 먼저 보여 줘 다음 연습에서 집중할 부위를 짚어 줍니다.</p>
-<div class="stack"><span>OpenPifPaf</span><span>Python</span><span>OpenCV</span></div></div>
+<div class="stack"><span>Human Pose Estimation</span><span>OpenPifPaf</span><span>Python</span><span>OpenCV</span></div></div>
 </a></li>
 <li><a class="project" href="shots/index.html">
 <div class="cover thumb-shots"><span class="id"><b>02</b>머신러닝</span><img class="art" src="assets/shots.svg" loading="lazy" alt=""></div>
 <div><div class="cardtop"><h3>샷 분류와 선수 추적</h3><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
 <p class="desc">선수마다 손목의 움직임을 따로 추적해 포핸드, 백핸드, 서브를 구분하고 이동 경로를 분석했습니다.</p>
-<div class="stack"><span>YOLO Pose</span><span>Random Forest</span><span>Python</span></div></div>
+<div class="stack"><span>Human Pose Estimation</span><span>YOLO Pose</span><span>Random Forest</span><span>Python</span></div></div>
 </a></li>
 <li><a class="project" href="research/index.html">
 <div class="cover thumb-research"><span class="id"><b>03</b>산학연 R&D</span><img class="art" src="assets/research.svg" loading="lazy" alt=""></div>
 <div><div class="cardtop"><h3>영상 기반 관절각 추정</h3><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
 <p class="desc">스마트폰 영상에서 구한 관절 각도를 모션캡처와 비교하고, 관절을 굽힌 정도에 따라 달라지는 오차를 보정했습니다.</p>
-<div class="stack"><span>OpenPifPaf</span><span>Python</span><span>OpenCV</span></div></div>
+<div class="stack"><span>Human Pose Estimation</span><span>OpenPifPaf</span><span>Python</span><span>OpenCV</span></div></div>
 </a></li>
 <li><a class="project" href="1/index.html">
 <div class="cover thumb-1"><span class="id"><b>04</b>현장 구축</span><img class="art" src="assets/court.jpg" loading="lazy" alt=""></div>
@@ -69,8 +86,8 @@
 <li><a class="project" href="3/index.html">
 <div class="cover thumb-3"><span class="id"><b>05</b>영상 코칭</span><img class="art" src="assets/lesson.jpg" loading="lazy" alt=""></div>
 <div><div class="cardtop"><h3>레슨 리플레이</h3><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
-<p class="desc">방금 친 샷을 코치와 되돌려 보고 화면 위에 그린 선과 음성 설명을 코칭 영상으로 저장합니다.</p>
-<div class="stack"><span>HLS</span><span>Canvas</span><span>MediaRecorder</span></div></div>
+<p class="desc">자세 추정으로 샷과 선수 위치를 기록하고, 방금 친 샷을 코치와 되돌려 보며 그린 선과 음성 설명을 코칭 영상으로 저장합니다.</p>
+<div class="stack"><span>Human Pose Estimation</span><span>HLS</span><span>Canvas</span><span>MediaRecorder</span></div></div>
 </a></li></ul>
 </section>
 <section class="zone" id="personal" aria-labelledby="personal-title">
@@ -79,7 +96,7 @@
 <div class="cover thumb-2"><span class="id"><b>01</b>스포츠 분석</span><img class="art" src="2/media/hud-still.jpg" loading="lazy" alt=""><span class="demo-duration match-tag"><span aria-hidden="true">▶</span> 시연 8편 · 직접 체험</span></div>
 <div><div class="cardtop"><h3>경기 분석 플레이어</h3><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
 <p class="desc">랠리의 타격 순간을 한 프레임씩 살피고, 두 스윙을 같은 시점에 맞춰 비교합니다.</p>
-<div class="stack"><span>JavaScript</span><span>YOLO</span><span>MediaPipe</span></div></div>
+<div class="stack"><span>Human Pose Estimation</span><span>JavaScript</span><span>YOLO</span><span>MediaPipe</span></div></div>
 </a></li>
 <li><a class="project" href="upload/index.html">
 <div class="cover thumb-upload"><span class="id"><b>02</b>병렬 처리</span><img class="art" src="assets/upload.svg" loading="lazy" alt=""></div>
@@ -109,13 +126,13 @@
 <div class="cover thumb-framing"><span class="id"><b>06</b>모바일 비전</span><img class="art" src="framing/preview.jpg" loading="lazy" alt=""><span class="demo-duration"><span aria-hidden="true">▶</span> 시연 0:21</span></div>
 <div><div class="cardtop"><h3>사진 구도 가이드</h3><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
 <p class="desc">촬영자가 바뀌어도 같은 구도로 사진을 찍을 수 있도록 인물의 위치를 읽고 안내선을 표시합니다.</p>
-<div class="stack"><span>Swift</span><span>Vision</span><span>React Native</span></div></div>
+<div class="stack"><span>Human Pose Estimation</span><span>Swift</span><span>Vision</span><span>React Native</span></div></div>
 </a></li>
 <li class="ax-pick"><a class="project" href="ax/index.html#lab">
 <div class="cover"><span class="id"><b>07</b>연구 자동화</span><img class="art" src="assets/ax-lab.svg" loading="lazy" alt=""><span class="demo-duration"><span aria-hidden="true">↗</span> 직접 체험</span></div>
 <div><div class="cardtop"><h3>영상 분석 실험 자동화</h3><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
 <p class="desc">공의 좌표를 저장해 같은 영상에서 바운스 판정 기준을 바꿔 가며 실험했습니다. 샷 분류용 학습 특징과 검증 그래프도 자동 생성했습니다.</p>
-<div class="stack"><span>TrackNet</span><span>MediaPipe Pose</span><span>Python</span></div></div>
+<div class="stack"><span>Human Pose Estimation</span><span>TrackNet</span><span>MediaPipe Pose</span><span>Python</span></div></div>
 </a></li>
 <li class="ax-pick"><a class="project" href="ax/index.html#blog">
 <div class="cover"><span class="id"><b>08</b>생성형 AI</span><img class="art" src="assets/ax-blog.svg" loading="lazy" alt=""><span class="demo-duration"><span aria-hidden="true">↗</span> 직접 체험</span></div>

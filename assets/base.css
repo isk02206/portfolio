@@ -177,3 +177,22 @@ body:not(.rows) .coach-pick .cover .id{top:auto;bottom:12px;left:12px}
  .match-films svg{width:18px}
 }
 @media(max-width:349px){.topnav{gap:7px}.topnav button{padding:5px 6px}.brand{gap:5px}}
+/* Human pose estimation overview */
+.pose-flow{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(20px,2.6vw,40px);border-radius:18px;background:#0d2231;color:#fff;padding:clamp(20px,2.8vw,38px)}
+.pose-steps,.pose-uses{list-style:none;margin:0;padding:0}
+.pose-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.pose-steps li{position:relative;display:flex;flex-direction:column;justify-content:center;border:1px solid #ffffff30;border-radius:12px;padding:20px 16px;min-width:0}
+.pose-steps li:after{content:'→';position:absolute;right:-24px;top:50%;transform:translateY(-50%);color:var(--lime);font-size:18px;line-height:1}
+.pose-steps li:nth-child(2){border-color:var(--lime)}
+.pose-steps small{font:600 12px var(--mono);color:var(--lime)}
+.pose-flow b{font-size:19px;font-weight:710;letter-spacing:-.035em;line-height:1.4}
+.pose-flow span{font-size:14px;line-height:1.5;color:#c3d1db}
+.pose-uses{display:grid;gap:8px}
+.pose-uses a{display:grid;grid-template-columns:6.2em 1fr;align-items:center;gap:12px;border-radius:9px;background:#ffffff12;padding:11px 16px}
+.pose-uses b{font-size:16px}
+.pose-uses a:hover{background:#ffffff24}
+.pose-uses a:hover b{color:var(--lime)}
+.pose-note{margin-top:14px;font-size:14.5px;color:var(--muted)}
+@media(max-width:1040px){.pose-flow{grid-template-columns:1fr;gap:34px}.pose-steps li:last-child:after{content:'↓';right:50%;top:auto;bottom:-28px;transform:translateX(50%)}}
+@media(max-width:750px){.pose-steps{grid-template-columns:1fr;gap:28px}.pose-steps li{padding:13px 16px}.pose-steps li:after,.pose-steps li:last-child:after{content:'↓';right:50%;top:auto;bottom:-24px;transform:translateX(50%)}.pose .section-head p{max-width:none}.pose-uses a{padding:11px 13px}}
+@media(max-width:500px){.kicker .wide{display:none}}

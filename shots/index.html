@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fafaf8">
 <title>샷 분류와 선수 추적 | 손지훈</title>
-<meta name="description" content="선수마다 손목의 움직임을 따로 추적해 포핸드, 백핸드, 서브를 구분하고 이동 경로를 분석했습니다.">
+<meta name="description" content="Human Pose Estimation으로 선수마다 손목의 움직임을 따로 추적해 포핸드, 백핸드, 서브를 구분하고 이동 경로를 분석했습니다.">
 <link rel="icon" href="../assets/icon.svg">
 <link rel="preload" as="font" type="font/woff2" href="../assets/PretendardVariable.woff2" crossorigin>
 <link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/cases.css">
@@ -18,8 +18,8 @@
 <main class="case">
 <section class="lede">
 <div class="meta"><span>회사 프로젝트</span><span>머신러닝</span></div>
-<h1>샷 분류와 선수 추적</h1><p>복식 경기에서 두 선수가 겹칠 때, 한 사람의 손목이 다른 사람의 손목으로 이어지면 가짜 스윙이 생깁니다. 선수별로 관절 좌표를 나누고 샷 후보를 찾아 분류하는 과정을 개발했습니다.</p>
-<div class="stack"><span>YOLO Pose</span><span>Random Forest</span><span>Python</span></div>
+<h1>샷 분류와 선수 추적</h1><p>자세 추정(Human Pose Estimation)으로 얻은 관절의 움직임을 학습해 포핸드·백핸드·서브를 구분했습니다. 복식 경기에서 두 선수가 겹칠 때, 한 사람의 손목이 다른 사람의 손목으로 이어지면 가짜 스윙이 생깁니다. 선수별로 관절 좌표를 나누고 샷 후보를 찾아 분류하는 과정을 개발했습니다.</p>
+<div class="stack"><span>Human Pose Estimation</span><span>YOLO Pose</span><span>Random Forest</span><span>Python</span></div>
 </section>
 <section class="feature" aria-label="샷에 따라 달라지는 손목 궤적">
 <h2>샷에 따라 달라지는 손목 궤적</h2><p class="caption">샷을 선택한 뒤 재생하거나 시간을 옮겨 보세요. 동작과 수치는 특징 추출 방식을 설명하기 위한 합성 예시입니다.</p>
@@ -28,7 +28,7 @@
 </section>
 <section class="chapter"><h2><small>01</small>선수별 데이터 수집</h2><div>
 <h3>한 화면에서 네 명을 구분하는 법</h3>
-<p>YOLO Pose로 어깨, 팔꿈치, 손목과 발목 위치를 구하고 추적 ID를 붙였습니다. 사람이 잠깐 가려지거나 서로 교차할 때 추적 번호가 어떻게 바뀌는지 원본 영상에 좌표를 그려 확인했습니다.</p>
+<p>한 사람의 자세를 읽던 MediaPipe 구조를 여러 선수를 추적하는 YOLO Pose로 바꿨습니다. YOLO Pose로 어깨, 팔꿈치, 손목과 발목 위치를 구하고 추적 ID를 붙였습니다. 사람이 잠깐 가려지거나 서로 교차할 때 추적 번호가 어떻게 바뀌는지 원본 영상에 좌표를 그려 확인했습니다.</p>
 <h3>관측이 끊긴 구간은 연결하지 않습니다</h3>
 <p>선수마다 손목 좌표와 속도 기록을 따로 관리했습니다. 관측 간격이 1초를 넘거나 시각이 거꾸로 흐르면 이전 손목과의 연결을 끊었습니다. 가려져 있던 사람이 다른 곳에 나타났을 때 그 거리가 한 번의 스윙으로 계산되는 오류를 막기 위해서입니다.</p>
 </div></section>
@@ -45,7 +45,7 @@
 <p>전체 정답률만 보면 표본이 적은 샷의 오류를 놓치기 쉽습니다. 클래스별 정밀도와 재현율, 혼동행렬을 확인하고 학습에서 빠진 구간은 원본 위치와 라벨 시각을 다시 대조했습니다. 기존 자세 모델과 관절 정의가 다르면 이전 분류기를 그대로 불러오지 않도록 했습니다.</p>
 <p>이 평가 방식으로는 처음 보는 선수나 카메라에서도 같은 성능이 나온다고 단정할 수 없습니다. 선수와 촬영 세션을 분리한 평가는 별도의 검증 과제로 남겼습니다.</p>
 </div></section>
-<section class="chapter"><h2><small>04</small>선수별 경기 리포트</h2><div>
+<section class="chapter" id="report"><h2><small>04</small>선수별 경기 리포트</h2><div>
 <p>샷 시점 주변의 공 속도 기록을 찾아 연결하고, 코트 기준점으로 보정한 발 위치에서 이동 거리와 방향 전환을 계산했습니다. 선수별 히트맵과 HTML 리포트에서 샷과 이동 위치를 함께 검토할 수 있습니다.</p>
 <p>공 좌표, 자세, 샷 이벤트를 나눠 저장해 판정 기준을 바꿔도 영상 전체를 다시 추론할 필요가 없도록 했습니다. <a href="../ax/index.html#lab">저장한 좌표로 판정 기준 바꿔 보기</a></p>
 </div></section>

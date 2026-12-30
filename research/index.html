@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fafaf8">
 <title>영상 기반 관절각 추정 | 손지훈</title>
-<meta name="description" content="스마트폰 영상에서 구한 관절 각도를 모션캡처와 비교하고, 관절을 굽힌 정도에 따라 달라지는 오차를 보정했습니다.">
+<meta name="description" content="Human Pose Estimation으로 스마트폰 영상에서 구한 관절 각도를 모션캡처와 비교하고, 관절을 굽힌 정도에 따라 달라지는 오차를 보정했습니다.">
 <link rel="icon" href="../assets/icon.svg">
 <link rel="preload" as="font" type="font/woff2" href="../assets/PretendardVariable.woff2" crossorigin>
 <link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/cases.css">
@@ -18,8 +18,8 @@
 <main class="case">
 <section class="lede">
 <div class="meta"><span>회사 프로젝트</span><span>산학연 R&D</span></div>
-<h1>영상 기반 관절각 추정</h1><p>스마트폰 한 대로 촬영한 영상에서 관절 각도를 어느 범위까지 신뢰할 수 있을까? 산학연 공동 예비연구의 책임연구자로서 실험 설계와 구현, 기준 장비와의 비교, 결과 보고를 맡았습니다.</p>
-<div class="stack"><span>OpenPifPaf</span><span>Python</span><span>OpenCV</span></div>
+<h1>영상 기반 관절각 추정</h1><p>자세 추정(Human Pose Estimation)으로 구한 관절각이 얼마나 정확한지 모션캡처로 검증했습니다. 스마트폰 한 대로 촬영한 영상에서 관절 각도를 어느 범위까지 신뢰할 수 있을까? 산학연 공동 예비연구의 책임연구자로서 실험 설계와 구현, 기준 장비와의 비교, 결과 보고를 맡았습니다.</p>
+<div class="stack"><span>Human Pose Estimation</span><span>OpenPifPaf</span><span>Python</span><span>OpenCV</span></div>
 </section>
 <section class="feature" aria-label="두 측정값의 차이 보기">
 <h2>두 측정값의 차이 보기</h2><p class="caption">팔꿈치를 예로 든 설명용 도식입니다. 두 각도를 움직이면 같은 기준점에서 계산한 절대 오차가 바뀝니다. 실제 연구 표본은 포함하지 않았습니다.</p>
@@ -40,7 +40,7 @@
 <section class="chapter"><h2><small>01</small>측정 기준 정하기</h2><div>
 <p>대학 동력학 연구실과 함께 같은 동작을 스마트폰 카메라와 모션캡처 장비로 촬영했습니다. 모션캡처에서 측정한 각도를 기준값으로 정하고 영상에서 계산한 관절 각도와 비교했습니다.</p>
 <h3>좌표 세 개를 각도 하나로</h3>
-<p>OpenPifPaf로 인체 관절 좌표를 추출했습니다. 위 예시에서는 팔꿈치를 꼭짓점으로 놓고 어깨와 손목을 잇는 두 벡터 사이의 각도를 구합니다. 뼈 길이가 다르더라도 두 벡터의 방향으로 각도를 비교할 수 있습니다.</p>
+<p>자세 추정 모델인 OpenPifPaf로 인체 관절 좌표를 추출했습니다. 위 예시에서는 팔꿈치를 꼭짓점으로 놓고 어깨와 손목을 잇는 두 벡터 사이의 각도를 구합니다. 뼈 길이가 다르더라도 두 벡터의 방향으로 각도를 비교할 수 있습니다.</p>
 </div></section>
 <section class="chapter"><h2><small>02</small>오차가 커지는 조건</h2><div>
 <h3>관절을 굽힌 정도에 따라 나눠 보기</h3>

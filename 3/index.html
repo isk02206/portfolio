@@ -172,7 +172,7 @@ h1{font-size:41px;margin:15px 0 20px;line-height:1.23}h2,.sectionHead h2,.demoGr
 <div class="wrap heroMain"><div class="intro">
 <div class="kicker">회사 프로젝트 &nbsp;/&nbsp; 레슨 리플레이</div>
 <h1>방금 친 한 샷을<br><span>코칭 영상으로.</span></h1>
-<p>코치는 테니스 레슨 중 최근 10분을 돌려 보며 타점과 스윙 방향을 화면에 표시합니다. 수강생은 필기와 음성 설명이 담긴 영상을 수업 후에도 다시 볼 수 있습니다.</p>
+<p>자세 추정으로 샷과 선수 위치를 자동으로 기록했습니다. 코치는 테니스 레슨 중 최근 10분을 돌려 보며 타점과 스윙 방향을 화면에 표시합니다. 수강생은 필기와 음성 설명이 담긴 영상을 수업 후에도 다시 볼 수 있습니다.</p>
 <div class="actions"><button class="btn" data-film="demo"><i class="playIcon"></i>편집기 시연 <span class="mono">00:44</span></button><button class="btn alt" data-film="intro"><i class="playIcon"></i>프로젝트 소개 <span class="mono">00:51</span></button></div>
 </div><figure class="heroFigure"><canvas id="court" width="1296" height="948" role="img" aria-label="두 선수가 공을 주고받는 테니스 코트와 코트 뒤 카메라를 그린 애니메이션"></canvas><div class="viewControls"><button id="pause" aria-pressed="false"><i></i><span>모션 정지</span></button></div></figure></div>
 <dl class="wrap heroFoot"><div><dt class="mono">담당 범위</dt><dd>단독 기획 · 전체 개발 · 시범 운영</dd></div><div><dt class="mono">현장 구축</dt><dd>현장 배선 · 카메라 · Ubuntu 서버</dd></div><div><dt class="mono">현장 검증</dt><dd><span class="accent">2개 코트</span> 녹화·등록 확인</dd></div></dl>
@@ -203,7 +203,7 @@ h1{font-size:41px;margin:15px 0 20px;line-height:1.23}h2,.sectionHead h2,.demoGr
 <div class="route"><span class="index">03 &nbsp; Python · MP4</span><h3>예약별 녹화와 분석</h3><p>예약에 맞춰 원본을 저장하고 영상 주소를 등록합니다. 샷·자세 기록을 연결해 보고서와 검출된 구간의 하이라이트를 만듭니다.</p></div>
 </div></div>
 <div class="stack">
-<article><h3>자세 추정과 샷 분류</h3><b>YOLO Pose · OpenCV<br>Random Forest</b><p>YOLO Pose로 선수의 관절 좌표를 추출하고 손목 움직임을 따라 샷 후보 구간을 찾습니다. 자세 특징을 Random Forest에 입력하고 보정 규칙을 적용해 포핸드·백핸드·서브를 구분합니다.</p></article>
+<article><h3>자세 추정과 샷 분류</h3><b>Human Pose Estimation<br>YOLO Pose · OpenCV<br>Random Forest</b><p>YOLO Pose로 선수의 관절 좌표를 추출하고 손목 움직임을 따라 샷 후보 구간을 찾습니다. 자세 특징을 Random Forest에 입력하고 보정 규칙을 적용해 포핸드·백핸드·서브를 구분합니다.</p></article>
 <article><h3>영상 코칭 편집기</h3><b>JavaScript · SVG · Canvas<br>MediaRecorder · FFmpeg</b><p>멈춘 화면에도 필기와 설명을 이어 갈 수 있게 영상 시간과 녹화 시간을 분리했습니다. 필기를 그리거나 지우는 순서와 선택한 마이크 음성을 MP4로 만듭니다.</p></article>
 <article><h3>내부·외부 접속</h3><b>Caddy · HTTPS<br>Route 53 · DNS-01</b><p>매장 Wi-Fi에서 공인 주소로 되돌아오는 연결이 막히는 환경을 위해 내부·외부 도메인을 분리했습니다. 매장에서는 내부 주소로 재생하고 예약 서버에는 외부 주소를 등록합니다.</p></article>
 <article><h3>설치와 복구</h3><b>Ubuntu · Bash · Python<br>systemd</b><p>암호화한 매장 프로필 또는 직접 입력으로 시작해 설정 검증, 서비스 등록, 인증서 확인과 QR 생성을 연결했습니다. 실패하면 완료한 단계를 기록해 이어서 설치합니다.</p></article>
