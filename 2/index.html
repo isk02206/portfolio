@@ -147,6 +147,13 @@ details p{font-size:16px;color:var(--sub);padding-bottom:16px;line-height:1.74}
 details .code{display:block;margin:0 0 24px;color:var(--blue);font:700 13px/1.5 var(--mono);overflow-wrap:anywhere}
 .measure{border-top:1px solid var(--line)}
 .checks{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.hosts{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:52px}
+.hosts article{border:1px solid var(--line);padding:28px}
+.hosts .mono{font-size:12px;color:var(--blue)}
+.hosts h3{font-size:22px;letter-spacing:-.04em;margin:12px 0 10px}
+.hosts p{font-size:16px;line-height:1.7;color:var(--sub)}
+.hosts small{display:block;margin-top:16px;font:600 13px/1.6 var(--mono)}
+@media(max-width:850px){.hosts{grid-template-columns:1fr;gap:16px;margin-bottom:36px}.hosts article{padding:22px}.hosts h3{font-size:19px}}
 .metric{border-top:3px solid var(--ink);padding-top:20px}
 .metric h3{font-size:19px;letter-spacing:-.04em}
 .metric b{display:block;font:400 clamp(48px,5.4vw,78px)/1.4 Anton;letter-spacing:-.02em;color:var(--blue);margin:8px 0}
@@ -817,8 +824,22 @@ details:not([open])>*:not(summary){display:block}summary:after{display:none}
 <span class="code">engines/swing/ &nbsp;·&nbsp; YOLO26n Pose</span></details>
 </div></div>
 </section>
+<section class="part wrap measure" id="server">
+<div class="sectionhead"><div><div class="eyebrow">05 &nbsp; / &nbsp; SERVER</div><h2>서버 구축과 운영</h2></div><p>GPU 서버와 저전력 CPU 체험 서버를 직접 구축했습니다. 설치할 때 NVIDIA GPU를 확인해 GPU 또는 CPU 실행 환경을 자동으로 선택하고, 모델이 실제로 실행되는지 검사합니다.</p></div>
+<div class="hosts">
+<article><div class="mono">GPU SERVER</div><h3>여러 영상을 함께 분석하는 GPU 서버</h3><p>선수·공 추적과 자세 추정을 GPU에서 실행합니다. 최대 네 건을 동시에 분석하고, 나머지는 대기열에서 순서를 기다립니다.</p><small>Ubuntu · NVIDIA RTX 3090 Ti · CUDA · systemd</small></article>
+<article><div class="mono">DEMO SERVER</div><h3>누구나 접속해 보는 체험 서버</h3><p>상시 운영 비용을 고려해 저전력 PC에 구성했습니다. 외부 접속 도메인과 HTTPS 인증서 자동 갱신을 설정했습니다. GPU가 없어 짧은 영상도 분석에 몇 분 걸릴 수 있습니다.</p><small>Ubuntu · Intel N150 · CPU · Caddy · systemd</small></article>
+</div>
+<div class="checks">
+<article class="metric"><h3>네 건을 차례로 분석</h3><b>276.7<em>초</em></b><p>GPU 서버에서 30초 분량의 경기 HUD를 한 건씩 만들어 네 건을 모두 마친 시간입니다.</p></article>
+<article class="metric"><h3>네 건을 동시에 분석</h3><b>158.5<em>초</em></b><p>전체 완료 시간이 43% 줄었습니다. 대신 한 건이 끝나는 시간은 약 69초에서 158초로 늘었습니다.</p></article>
+<article class="metric"><h3>GPU 메모리 최대 사용량</h3><b>4.6<em>GiB</em></b><p>동시에 분석할 때의 값입니다. 차례로 분석할 때는 1.8 GiB였고, 다른 프로그램의 사용량도 포함합니다.</p></article>
+<article class="metric"><h3>재부팅 후 서비스 시작</h3><b>10<em>초</em></b><p>GPU 서버를 실제로 재부팅해 서비스가 자동으로 시작되고 LTE·5G에서 접속되는 것을 확인했습니다.</p></article>
+</div>
+<div class="note"><span class="tag">CONDITIONS &nbsp; / &nbsp; 측정 조건</span><p>2560×1440, 30 fps 테니스 영상 하나를 네 번 사용해 방식별로 한 번씩 측정했습니다. 업로드와 입력 검사 시간은 제외했습니다. 영상과 장비가 달라지면 결과도 달라질 수 있습니다.</p></div>
+</section>
 <section class="part wrap measure" id="proof">
-<div class="sectionhead"><div><div class="eyebrow">05 &nbsp; / &nbsp; VERIFICATION</div><h2>검증 결과와 한계</h2></div><p>반복 편집한 포핸드 영상에서 랠리 구간을 검출하고 MP4 저장까지 확인했습니다. 자세 추적은 원본 동작 한 번을 CPU에서 분석한 결과입니다.</p></div>
+<div class="sectionhead"><div><div class="eyebrow">06 &nbsp; / &nbsp; VERIFICATION</div><h2>검증 결과와 한계</h2></div><p>반복 편집한 포핸드 영상에서 랠리 구간을 검출하고 MP4 저장까지 확인했습니다. 자세 추적은 원본 동작 한 번을 CPU에서 분석한 결과입니다.</p></div>
 <div class="checks">
 <article class="metric"><h3>랠리 후보 검출</h3><b>4<em>구간</em></b><p>2.6초 동작을 세 번씩 네 세트로 반복하고, 세트 사이에 4.8초씩 정지 화면을 넣었습니다.</p></article>
 <article class="metric"><h3>생성한 하이라이트 파일</h3><b>1<em>/ 4 구간</em></b><p>네 구간을 원본에서 미리 볼 수 있게 하고, 다운로드를 요청한 두 번째 구간만 MP4로 만들었습니다.</p></article>
